@@ -45,3 +45,4 @@ The configuration file is formatted as follows:
 - **CONTIGS_FILE** : `contigs.fa` - Path to the contig file, if the short-reads have been assembled previously
 
 - **NUM_PROCESSOR** : `default : 2` - Number of processors to use (note that 2 is the minimum)
+
