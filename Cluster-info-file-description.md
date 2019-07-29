@@ -15,4 +15,4 @@
 | **SHORT_READ_NB_CONTIG** | number of contigs in the short-read only assembly|
 | **SHORT_READ_LONGEST_CONTIG** | longest contig in the short-read only assembly|
 | **SHORT_READ_N50** | N50 obtained using the short-read only assembly|
-| **SHORT_READ_L50** | L50 obtained using the short-read only cluster assembly|
+| **SHORT_READ_L50** | L50 obtained using the short-read only assembly|
