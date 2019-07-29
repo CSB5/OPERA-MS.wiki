@@ -1,7 +1,7 @@
-OPERA-MS can be used using a configuration file that indicates the path to the input files and the options used for the assembly.
+OPERA-MS can be ran using a configuration file that indicates the path to the input files and the options used for the assembly.
 The commands to process the test dataset are:
 ```
-cd OPERA-MS/test_files
+cd test_files
 perl ../OPERA-MS.pl test.config 2> log.err
 ```
 The configuration file is formatted as follows:
