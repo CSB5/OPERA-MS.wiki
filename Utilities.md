@@ -4,10 +4,10 @@ OPERA-MS in-cooperate a helper tool that allows user to use multiple metagenomic
 In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and data base creation.
 
 # Dependency
-*python 3
- *pandas
- *scikit-learn
-*Checkm
+* python 3
+ * pandas
+ * scikit-learn
+* Checkm
 
 # Installation
 Most of the utilities do not required explicit installation, however if user want to evaluate bin qualities, Checkm need to be installed separately. 
