@@ -5,8 +5,8 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Dependency
 * python 3
- * pandas
- * scikit-learn
+  * pandas
+  * scikit-learn
 * Checkm
 
 # Installation
