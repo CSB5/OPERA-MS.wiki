@@ -15,31 +15,69 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Binner:
 ```
-> python OPERA-MS-utils.py binner --method <binning method> --config <config file>
+> python OPERA-MS-utils.py binner --config <config file>
 ```
 _Required parameters_:
-* bin_folder: folder containing bins (FASTA format)
-* out_folder: folder to write output files
+* -c, --config: folder containing bins (FASTA format)
 
 _Optional parameters_:
-* -t, --reduced_tree: Number of threads
+* -m, --method: Number of threads
+* -t, --threads: Number of threads
 
 
 
 # Checkm
-xx
+```
+> python OPERA-MS-utils.py checkm --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -m, --method: Number of threads
+* -t, --threads: Number of threads
 
 # Kraken2
-xx
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -t, --threads: Number of threads
 
 # Novel-analysis
-xx
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -t, --threads: Number of threads
 
 # utils-db
-xx
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -t, --threads: Number of threads
 
 # OPERA-MS-db
-xx
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -t, --threads: Number of threads
 
 # Check installation
-xx
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: folder containing bins (FASTA format)
+
+_Optional parameters_:
+* -t, --threads: Number of threads
