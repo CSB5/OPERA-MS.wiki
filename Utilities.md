@@ -4,20 +4,20 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 # Binner
 xxx
 
-#Checkm
+# Checkm
 xx
 
-#Kraken2
+# Kraken2
 xx
 
-#Novel-analysis
+# Novel-analysis
 xx
 
-#utils-db
+# utils-db
 xx
 
-#OPERA-MS-db
+# OPERA-MS-db
 xx
 
-#Check installation
+# Check installation
 xx
