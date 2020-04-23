@@ -5,15 +5,26 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Dependency
 * python 3
-  * pandas
+  * pandas v
   * scikit-learn
 * Checkm
 
-# Installation
-Most of the utilities do not required explicit installation, however if user want to evaluate bin qualities, Checkm need to be installed separately. 
+# Install dependencies
+* pip install pandas
+* pip install scikit-learn 
 
-# Binner
-xxx
+# Binner:
+```
+> python OPERA-MS-utils.py binner --method <binning method> --config <config file>
+```
+_Required parameters_:
+* bin_folder: folder containing bins (FASTA format)
+* out_folder: folder to write output files
+
+_Optional parameters_:
+* -t, --reduced_tree: Number of threads
+
+
 
 # Checkm
 xx
