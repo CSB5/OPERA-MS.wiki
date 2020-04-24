@@ -30,12 +30,14 @@ _Optional parameters_:
 _Required parameters_:
 
 ```
-* -c, --config:      OPERA-MS config file (generated after OPERA-MS run)
+* -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
 ```
 
+```
 _Optional parameters_:
-* -t, --thread:     Number of thread [default value in config file]
-* -a, --abundance-threshold:     Lower percentage abundance threshold [default 0.1]
+* -t, --thread:                 Number of thread [default value in config file]
+* -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
+```
 
 # Checkm
 ```
