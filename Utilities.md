@@ -44,14 +44,17 @@ _Optional parameters_:
 > python OPERA-MS-utils.py checkm --config <config file>
 ```
 _Required parameters_:
+```
 * -c, --config: folder containing bins (FASTA format)
+```
 
 _Optional parameters_:
+```
 * -t, --thread:              Number of thread [default value in config file]
 * -b, --binner:              Bins for evaluation (default: MetaBat2)
 * -H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
 * -M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
-
+```
 
 # Novel-analysis
 ```
