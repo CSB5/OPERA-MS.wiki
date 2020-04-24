@@ -28,11 +28,12 @@ _Optional parameters_:
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
-* -c, --config: &nbsp;&nbsp;&nbsp;&nbsp; OPERA-MS config file (generated after OPERA-MS run)
+<pre>:
+* -c, --config:      OPERA-MS config file (generated after OPERA-MS run)
 
 _Optional parameters_:
-* -t, --thread: &nbsp;&nbsp;&nbsp;&nbsp; Number of thread [default value in config file]
-* -a, --abundance-threshold: &nbsp;      Lower percentage abundance threshold [default 0.1]
+* -t, --thread:     Number of thread [default value in config file]
+* -a, --abundance-threshold:     Lower percentage abundance threshold [default 0.1]
 
 # Checkm
 ```
