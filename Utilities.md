@@ -4,7 +4,7 @@ OPERA-MS in-cooperate a helper tool that allows user to use multiple metagenomic
 In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and data base creation.
 
 # Dependency
-* python 3 \ \ \ \ \4
+* python 3
   * pandas (1.0.3)
   * scikit-learn (0.22.2)
 
@@ -28,11 +28,11 @@ _Optional parameters_:
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
-* -c, --config:\tOPERA-MS config file (generated after OPERA-MS run)
+* -c, --config: &emsp OPERA-MS config file (generated after OPERA-MS run)
 
 _Optional parameters_:
-* -t, --thread:                 Number of thread [default value in config file]
-* -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
+* -t, --thread: &emsp Number of thread [default value in config file]
+* -a, --abundance-threshold: &emsp Lower percentage abundance threshold [default 0.1]
 
 # Checkm
 ```
