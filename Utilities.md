@@ -28,7 +28,7 @@ _Optional parameters_:
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
-* -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
+* -c, --config:\tOPERA-MS config file (generated after OPERA-MS run)
 
 _Optional parameters_:
 * -t, --thread:                 Number of thread [default value in config file]
