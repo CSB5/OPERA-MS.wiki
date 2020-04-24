@@ -5,26 +5,33 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Dependency
 * python 3
-  * pandas v
-  * scikit-learn
-* Checkm
+  * pandas (1.0.3)
+  * scikit-learn (0.22.2)
 
 # Install dependencies
-* pip install pandas
-* pip install scikit-learn 
+* pip install pandas==1.0.3
+* pip install scikit-learn==0.22.2
 
 # Binner:
 ```
 > python OPERA-MS-utils.py binner --config <config file>
 ```
 _Required parameters_:
-* -c, --config: folder containing bins (FASTA format)
+* -c, --config: OPERA-MS config file (generated after OPERA-MS run)
 
 _Optional parameters_:
-* -m, --method: Number of threads
-* -t, --threads: Number of threads
+* -m, --method: binning method (default: MetaBat2)
+* -t, --thread: Number of thread [default value in config file]
 
+# Kraken2
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+* -c, --config: OPERA-MS config file (generated after OPERA-MS run)
 
+_Optional parameters_:
+* -t, --thread: Number of thread [default value in config file]
+* -a, --abundance-threshold: Lower percentage abundance threshold [default 0.1]
 
 # Checkm
 ```
@@ -34,17 +41,11 @@ _Required parameters_:
 * -c, --config: folder containing bins (FASTA format)
 
 _Optional parameters_:
-* -m, --method: Number of threads
-* -t, --threads: Number of threads
+* -t, --thread:              Number of thread [default value in config file]
+* -b, --binner:              Bins for evaluation (default: MetaBat2)
+* -H  --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
+* -M  --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
 
-# Kraken2
-> python OPERA-MS-utils.py kraken2 --config <config file>
-```
-_Required parameters_:
-* -c, --config: folder containing bins (FASTA format)
-
-_Optional parameters_:
-* -t, --threads: Number of threads
 
 # Novel-analysis
 > python OPERA-MS-utils.py kraken2 --config <config file>
