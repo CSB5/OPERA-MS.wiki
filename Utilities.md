@@ -24,14 +24,15 @@ _Optional parameters_:
 * -t, --thread: Number of thread [default value in config file]
 
 # Kraken2
+```
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
-* -c, --config: OPERA-MS config file (generated after OPERA-MS run)
+* -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
 
 _Optional parameters_:
-* -t, --thread: Number of thread [default value in config file]
-* -a, --abundance-threshold: Lower percentage abundance threshold [default 0.1]
+* -t, --thread:                 Number of thread [default value in config file]
+* -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 
 # Checkm
 ```
@@ -43,11 +44,12 @@ _Required parameters_:
 _Optional parameters_:
 * -t, --thread:              Number of thread [default value in config file]
 * -b, --binner:              Bins for evaluation (default: MetaBat2)
-* -H  --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
-* -M  --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
+* -H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
+* -M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
 
 
 # Novel-analysis
+```
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
