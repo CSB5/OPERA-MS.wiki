@@ -15,10 +15,11 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 # Installation
 * python OPERA-MS-utils.py check_dependency
 * python OPERA-MS-utils.py utils_db -db kraken2 (to be able to run read-concordance)
-* python OPERA-MS-utils.py utils_db -db kraken2 (to be able to run novel-analysis)
+* python OPERA-MS-utils.py utils_db -db novel-species (to be able to run novel-species)
 
 # Usage
 ## Binner:
+Output in <output directory state in config file>/<binner type(metabat/maxbin2)>/all
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
