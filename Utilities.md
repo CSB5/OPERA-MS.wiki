@@ -16,12 +16,17 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 ```
 > python OPERA-MS-utils.py binner --config <config file>
 ```
+
+```
 _Required parameters_:
 * -c, --config: OPERA-MS config file (generated after OPERA-MS run)
+```
 
+```
 _Optional parameters_:
 * -m, --method: binning method (default: MetaBat2)
 * -t, --thread: Number of thread [default value in config file]
+```
 
 # Kraken2
 ```
@@ -45,7 +50,7 @@ _Optional parameters_:
 ```
 _Required parameters_:
 ```
-* -c, --config: folder containing bins (FASTA format)
+* -c, --config:              folder containing bins (FASTA format)
 ```
 
 _Optional parameters_:
@@ -61,10 +66,14 @@ _Optional parameters_:
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
+```
 * -c, --config: folder containing bins (FASTA format)
+```
 
 _Optional parameters_:
+```
 * -t, --threads: Number of threads
+```
 
 # utils-db
 > python OPERA-MS-utils.py kraken2 --config <config file>
