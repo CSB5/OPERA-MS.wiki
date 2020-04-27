@@ -19,7 +19,7 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Usage
 ## Binner:
-Output bins in "output directory state in config file"/"binner type(metabat/maxbin2)"/all
+Binning of OPERA-MS assembled contigs, output bins in outdir_in_config/"binner type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
@@ -29,16 +29,16 @@ _Required parameters_:
 ```
 _Optional parameters_:
 ```
--m, --method: binning method (default: MetaBat2)
+-m, --method: binning method (default: MetaBat2) {metabat2, maxbin2}
 -t, --thread: Number of thread [default value in config file]
 ```
 
-# Kraken2
+## Read concordance
+Using Kraken2 to classified raw reads with reference Kraken2 database. Output bins in outdir_in_config/read-concordance
 ```
-python OPERA-MS-utils.py kraken2 --config <config file>
+python OPERA-MS-utils.py read-concordance --config <config file>
 ```
 _Required parameters_:
-
 ```
 -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
 ```
@@ -47,9 +47,10 @@ _Optional parameters_:
 -t, --thread:                 Number of thread [default value in config file]
 -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 ```
-# Checkm
+## bin evaluation
+Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner type (metabat,maxbin2,opera_ms_clusters)"/
 ```
-python OPERA-MS-utils.py checkm --config <config file>
+python OPERA-MS-utils.py bin-evaluation --config <config file>
 ```
 _Required parameters_:
 ```
@@ -58,7 +59,7 @@ _Required parameters_:
 _Optional parameters_:
 ```
 -t, --thread:              Number of thread [default value in config file]
--b, --binner:              Bins for evaluation (default: MetaBat2)
+-b, --binner:              Bins for evaluation (default: MetaBat2) {metabat2, maxbin2, opera_ms_clusters}
 -H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
 -M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
 ```
@@ -75,7 +76,7 @@ _Required parameters_:
 ```
 _Optional parameters_:
 ```
--b, --binner:               Bins for novel analysis (default: MetaBat2)
+-b, --binner:               Bins for novel analysis (default: MetaBat2) {metabat2, maxbin2}
 -q, --mags-qual:            Quality of the MAGS used (default: high)
 -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
 -t, --threads:              Number of threads
