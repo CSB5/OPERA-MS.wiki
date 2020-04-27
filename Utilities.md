@@ -12,7 +12,12 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 * pip install pandas==1.0.3
 * pip install scikit-learn==0.22.2
 
-# Binner:
+# Installation
+* python OPERA-MS-utils.py utils-db
+
+
+# Usage
+## Binner:
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
