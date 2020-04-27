@@ -19,7 +19,7 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Usage
 ## Binner:
-Binning of OPERA-MS assembled contigs, output bins in outdir_in_config/"binner type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
+Binning of OPERA-MS assembled contigs, output bins in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
@@ -48,7 +48,7 @@ _Optional parameters_:
 -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 ```
 ## bin evaluation
-Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner type (metabat,maxbin2,opera_ms_clusters)"/
+Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/
 ```
 python OPERA-MS-utils.py bin-evaluation --config <config file>
 ```
@@ -66,16 +66,18 @@ _Optional parameters_:
 
 # Novel-analysis
 ```
-python OPERA-MS-utils.py novel-species <config file(s)> --known-species <utils_db/small_newgut_segata.msh> --taxonomy-database <utils_db/genomes.msh> --out <outdir>
+python OPERA-MS-utils.py novel-species <config file(s)> --out <outdir>
 ```
 _Required parameters_:
 ```
--k, --known-species:        Mash sketch of known species reference genomes
--x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info
+
 -o, --out:                  Output directory
 ```
 _Optional parameters_:
 ```
+-k, --known-species:        Mash sketch of known species reference genomes (default 
+                            utils_db/small_newgut_segata.msh)
+-x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info (default utils_db/genomes)
 -b, --binner:               Bins for novel analysis (default: MetaBat2) {metabat2, maxbin2}
 -q, --mags-qual:            Quality of the MAGS used (default: high)
 -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
