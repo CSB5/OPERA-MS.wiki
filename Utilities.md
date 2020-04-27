@@ -14,95 +14,90 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Binner:
 ```
-> python OPERA-MS-utils.py binner --config <config file>
+python OPERA-MS-utils.py binner --config <config file>
 ```
 _Required parameters_:
 ```
-* -c, --config: OPERA-MS config file (generated after OPERA-MS run)
+-c, --config: OPERA-MS config file (generated after OPERA-MS run)
 ```
 _Optional parameters_:
 ```
-* -m, --method: binning method (default: MetaBat2)
-* -t, --thread: Number of thread [default value in config file]
+-m, --method: binning method (default: MetaBat2)
+-t, --thread: Number of thread [default value in config file]
 ```
 
 # Kraken2
 ```
-> python OPERA-MS-utils.py kraken2 --config <config file>
+python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
 
 ```
-* -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
+-c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
 ```
-
 _Optional parameters_:
 ```
-* -t, --thread:                 Number of thread [default value in config file]
-* -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
+-t, --thread:                 Number of thread [default value in config file]
+-a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 ```
-
 # Checkm
 ```
-> python OPERA-MS-utils.py checkm --config <config file>
+python OPERA-MS-utils.py checkm --config <config file>
 ```
 _Required parameters_:
 ```
-* -c, --config:              folder containing bins (FASTA format)
+-c, --config:              folder containing bins (FASTA format)
 ```
-
 _Optional parameters_:
 ```
-* -t, --thread:              Number of thread [default value in config file]
-* -b, --binner:              Bins for evaluation (default: MetaBat2)
-* -H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
-* -M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
+-t, --thread:              Number of thread [default value in config file]
+-b, --binner:              Bins for evaluation (default: MetaBat2)
+-H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
+-M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
 ```
 
 # Novel-analysis
 ```
-> python OPERA-MS-utils.py novel-species <config file(s)> --known-species <utils_db/small_newgut_segata.msh> --taxonomy-database <utils_db/genomes.msh> --out <outdir>
+python OPERA-MS-utils.py novel-species <config file(s)> --known-species <utils_db/small_newgut_segata.msh> --taxonomy-database <utils_db/genomes.msh> --out <outdir>
 ```
 _Required parameters_:
 ```
-* -k, --known-species:        Mash sketch of known species reference genomes
-* -x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info
-* -o, --out:                  Output directory
+-k, --known-species:        Mash sketch of known species reference genomes
+-x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info
+-o, --out:                  Output directory
 ```
 _Optional parameters_:
 ```
-* -b, --binner:               Bins for novel analysis (default: MetaBat2)
-* -q, --mags-qual:            Quality of the MAGS used (default: high)
-* -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
-* -t, --threads:              Number of threads
+-b, --binner:               Bins for novel analysis (default: MetaBat2)
+-q, --mags-qual:            Quality of the MAGS used (default: high)
+-c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
+-t, --threads:              Number of threads
 ```
 
 # OPERA-MS-db
 ```
-> python OPERA-MS-utils.py kraken2 --config <config file>
+python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
 ```
-* -g, --genomes-dir:    Directory that contains genome files
-* -x, --taxonomy:       Species name of each genomes
-* -d, --db-name:        Database name
+-g, --genomes-dir:    Directory that contains genome files
+-x, --taxonomy:       Species name of each genomes
+-d, --db-name:        Database name
 ```
 _Optional parameters_:
 ```
-* -t, --threads:        Number of threads [Default 2]
+-t, --threads:        Number of threads [Default 2]
 ```
 
 # utils-db
 ```
-> python OPERA-MS-utils.py kraken2 --config <config file>
+python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
 ```
-* -db, --dbtype:    Kraken2 or novel species analysis database {kraken2,novel-species}
+-db, --dbtype:    Kraken2 or novel species analysis database {kraken2,novel-species}
 ```
-
-
 # Check installation
 ```
-> python OPERA-MS-utils.py check_dependency 
+python OPERA-MS-utils.py check_dependency 
 ```
