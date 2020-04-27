@@ -19,7 +19,7 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Usage
 ## Binner:
-Output in <output directory state in config file>/<binner type(metabat/maxbin2)>/all
+Output bins in "output directory state in config file"/"binner type(metabat/maxbin2)"/all
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
