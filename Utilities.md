@@ -13,8 +13,9 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 * pip install scikit-learn==0.22.2
 
 # Installation
-* python OPERA-MS-utils.py utils-db
-
+* python OPERA-MS-utils.py check_dependency
+* python OPERA-MS-utils.py utils_db -db kraken2 (to be able to run read-concordance)
+* python OPERA-MS-utils.py utils_db -db kraken2 (to be able to run novel-analysis)
 
 # Usage
 ## Binner:
