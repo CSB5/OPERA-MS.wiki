@@ -16,14 +16,12 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 ```
 > python OPERA-MS-utils.py binner --config <config file>
 ```
-
-```
 _Required parameters_:
+```
 * -c, --config: OPERA-MS config file (generated after OPERA-MS run)
 ```
-
-```
 _Optional parameters_:
+```
 * -m, --method: binning method (default: MetaBat2)
 * -t, --thread: Number of thread [default value in config file]
 ```
@@ -79,29 +77,32 @@ _Optional parameters_:
 * -t, --threads:              Number of threads
 ```
 
-# utils-db
-> python OPERA-MS-utils.py kraken2 --config <config file>
-```
-_Required parameters_:
-* -c, --config: folder containing bins (FASTA format)
-
-_Optional parameters_:
-* -t, --threads: Number of threads
-
 # OPERA-MS-db
+```
 > python OPERA-MS-utils.py kraken2 --config <config file>
 ```
 _Required parameters_:
-* -c, --config: folder containing bins (FASTA format)
-
+```
+* -g, --genomes-dir:    Directory that contains genome files
+* -x, --taxonomy:       Species name of each genomes
+* -d, --db-name:        Database name
+```
 _Optional parameters_:
-* -t, --threads: Number of threads
+```
+* -t, --threads:        Number of threads [Default 2]
+```
+
+# utils-db
+```
+> python OPERA-MS-utils.py kraken2 --config <config file>
+```
+_Required parameters_:
+```
+* -db, --dbtype:    Kraken2 or novel species analysis database {kraken2,novel-species}
+```
+
 
 # Check installation
-> python OPERA-MS-utils.py kraken2 --config <config file>
 ```
-_Required parameters_:
-* -c, --config: folder containing bins (FASTA format)
-
-_Optional parameters_:
-* -t, --threads: Number of threads
+> python OPERA-MS-utils.py check_dependency 
+```
