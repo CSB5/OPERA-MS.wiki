@@ -1,7 +1,7 @@
 # Introduction
 A helper tool is presented to help users to perform essential metagenomic analysis conveniently. This tool can be used after OPERA-MS assembly to identify bins, quality of bins, read classification and identification of novel species.
 
-In OPERA-MS version 1.0 the following methods are included, binner, read-concordance, bins evaluation, novel species analysis and data base creation.
+In OPERA-MS version 1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
 
 # Dependency
 * python 3
@@ -74,12 +74,10 @@ Identification of novel genomes from bins, with reference to known genome and ta
 
 Output files: output_path/MAGs_info.txt
 
-|ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
-|:---:|:---:|:---: |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| sample1_bin.80 | HIGH | 100.0 | 0.81 | 2200888 | 2  | 1968356 | 1968356 | Collinsella_aerofaciens_E | GCF_001404695.1_genomic.fna.gz | 0.052117   | UMGS1597.fa.gz                            | 0.0370023  | KNOWN | NA | 
-
+|ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
+|:---:|:---:|:---: |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| sample1_bin.80 | HIGH | 100.0 | 0.81 | 2200888 | 2  | 1968356 | 1968356 | Collinsella_aerofaciens_E | GCF_001404695.1_genomic.fna.gz | 0.052117   | UMGS1597.fa.gz                            | 0.0370023  | KNOWN | NA |
 | sample1_bin.8  | HIGH | 99.28 | 0.96 | 2184860 | 12 | 275744  | 473603  | Alistipes_putredinis      | GCF_000154465.1_genomic.fna.gz | 0.00645455 | 2318_XieH_2016__YSZC12003_35654__bin.7.fa | 0.0219276  | KNOWN | NA |
-
 | sample2_bin.16 | HIGH | 99.33 | 0.69 | 2183735 | 21 | 240563  | 611603  | RUG013_sp001486445        | GCF_001486445.1_genomic.fna.gz | 0.0642645  | UMGS1293.fa.gz                            | 0.25242     | NOVEL | NS_135 |
 
 
@@ -95,16 +93,24 @@ _Optional parameters_:
 ```
 -k, --known-species:        Mash sketch of known species reference genomes (default 
                             utils_db/small_newgut_segata.msh)
--x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info (default utils_db/genomes)
+-x, --taxonomy-database:    Mash sketch of reference genomes with taxonomy info (default utils_db/genomes.msh)
 -b, --binner:               Bins for novel analysis (default: MetaBat2) {metabat2, maxbin2}
 -q, --mags-qual:            Quality of the MAGS used (default: high)
 -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
 -t, --threads:              Number of threads
 ```
 
-# OPERA-MS-db
+## OPERA-MS-db
+Creation of reference database for OPERA-MS assembly. User should provide a directories that contains all genome files, and a taxonomy file that describe the taxonomy information. The first column of the taxonomy file should contains the genome names identical to the genomes in the folder provided. Second column is the taxonomy information of the genome.
+
+sample line: 
 ```
-python OPERA-MS-utils.py kraken2 --config <config file>
+GCA_002506705.1_genomic.fna.gz    s__MGIIa-K1 sp002506705
+```
+
+
+```
+python OPERA-MS-utils.py opera-ms-db --config <config file>
 ```
 _Required parameters_:
 ```
@@ -117,15 +123,20 @@ _Optional parameters_:
 -t, --threads:        Number of threads [Default 2]
 ```
 
-# utils-db
+## utils-db
+
+Creation of novel species analysis and read concordance database.
+
 ```
-python OPERA-MS-utils.py kraken2 --config <config file>
+python OPERA-MS-utils.py utils-db --dbtype <db_type>
 ```
 _Required parameters_:
 ```
 -db, --dbtype:    Kraken2 or novel species analysis database {kraken2,novel-species}
 ```
-# Check installation
+## Check installation
+
+Testing of required tools needed in tools_opera_ms/ for methods specified in utility section.
 ```
 python OPERA-MS-utils.py check_dependency 
 ```
