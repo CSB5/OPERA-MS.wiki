@@ -1,7 +1,7 @@
 # Introduction
-OPERA-MS in-cooperate a helper tool that allows user to use multiple metagenomic analysis tools conveniently. This tool can be used after performed OPERA-MS assembly to identify bins, quality of bins, read classification and identification of novel species.
+A helper tool is presented to help users to perform essential metagenomic analysis conveniently. This tool can be used after OPERA-MS assembly to identify bins, quality of bins, read classification and identification of novel species.
 
-In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and data base creation.
+In OPERA-MS version 1.0 the following methods are included, binner, read-concordance, bins evaluation, novel species analysis and data base creation.
 
 # Dependency
 * python 3
@@ -14,8 +14,8 @@ In OPERA-MS version 1.0, binner, kraken2, Checkm, novel species analysis and dat
 
 # Installation
 * python OPERA-MS-utils.py check_dependency
-* python OPERA-MS-utils.py utils_db -db kraken2 (to be able to run read-concordance)
-* python OPERA-MS-utils.py utils_db -db novel-species (to be able to run novel-species)
+* python OPERA-MS-utils.py utils_db -db kraken2 (default Kraken2 database for read-concordance)
+* python OPERA-MS-utils.py utils_db -db novel-species (default database run novel-species)
 
 # Usage
 ## Binner:
@@ -35,6 +35,8 @@ _Optional parameters_:
 
 ## Read concordance
 Using Kraken2 to classified raw reads with reference Kraken2 database. Output bins in outdir_in_config/read-concordance
+
+output description: reads classification at species and genus level, output contains short read and long reads abundance
 ```
 python OPERA-MS-utils.py read-concordance --config <config file>
 ```
