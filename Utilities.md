@@ -74,8 +74,8 @@ Identification of novel genomes from bins, with reference to known genome and ta
 
 Output files: output_path/MAGs_info.txt
 
-| ID  | Status | Completness | Contamination  | Size | #_contigs | Contig_N50 | Longest_contig | Closest tax species | Closest tax genome | Distance to closest tax genome | Distance to closest tax genome | Closest genome | Distance to closest genome | Novel status | Novel species ID |
-|:---:                 |:---: |:---:   |:---:   |:---: |:---: |:---:   |:---:   |:---: |:---: |:---: |:---: |:---: |:---: |:---: |:---: |
+|ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
+|:---:|:---:|:---: |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | CAMI multi-strain mock community (low complexity)  | 3.9  | 2    | 1.4  | 5.5| 
 | Human gut microbiome (medium complexity) | 24.4  | 1.6  | 2.7  | 10.2| 
 | CAMI environmental mock community (high complexity)  | 9.9  | 4.8  | 4.5    | 12.8|
