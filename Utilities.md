@@ -3,6 +3,11 @@ A helper tool is presented to help users to perform essential metagenomic analys
 
 In OPERA-MS version 1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
 
+# Installation
+* python OPERA-MS-utils.py check_dependency
+* python OPERA-MS-utils.py utils_db -db kraken2 (default Kraken2 database for read-concordance)
+* python OPERA-MS-utils.py utils_db -db novel-species (default database run novel-species)
+
 # Dependency
 * python 3
   * pandas (1.0.3)
@@ -11,11 +16,6 @@ In OPERA-MS version 1.0 the following methods are included, binner, read concord
 # Install dependencies
 * pip install pandas==1.0.3
 * pip install scikit-learn==0.22.2
-
-# Installation
-* python OPERA-MS-utils.py check_dependency
-* python OPERA-MS-utils.py utils_db -db kraken2 (default Kraken2 database for read-concordance)
-* python OPERA-MS-utils.py utils_db -db novel-species (default database run novel-species)
 
 # Usage
 ## Binner:
