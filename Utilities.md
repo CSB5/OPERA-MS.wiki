@@ -4,22 +4,18 @@ A helper tool is presented to help users to perform essential metagenomic analys
 In OPERA-MS version 1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
 
 # Installation
-* python OPERA-MS-utils.py check_dependency
-* python OPERA-MS-utils.py utils_db -db kraken2 (default Kraken2 database for read-concordance)
-* python OPERA-MS-utils.py utils_db -db novel-species (default database run novel-species)
 
-# Dependency
-* python 3
-  * pandas (1.0.3)
-  * scikit-learn (0.22.2)
 
-# Install dependencies
-* pip install pandas==1.0.3
-* pip install scikit-learn==0.22.2
+```
+python OPERA-MS-utils.py check_dependency
+python OPERA-MS-utils.py utils_db -db kraken2 (default Kraken2 database for read-concordance)
+python OPERA-MS-utils.py utils_db -db novel-species (default database run novel-species)
+```
+
 
 # Usage
 ## Binner:
-Binning of OPERA-MS assembled contigs, output bins in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
+Binning of OPERA-MS assembled contigs using Metabat2 and maxbin2. 
 ```
 python OPERA-MS-utils.py binner --config <config file>
 ```
@@ -32,6 +28,8 @@ _Optional parameters_:
 -m, --method: binning method (default: MetaBat2) {metabat2, maxbin2}
 -t, --thread: Number of thread [default value in config file]
 ```
+_Output_:
+Output bins in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
 
 ## Read concordance
 Using Kraken2 to classified raw reads with reference Kraken2 database. Output bins in outdir_in_config/read-concordance<br><br>
@@ -140,3 +138,12 @@ Testing of required tools needed in tools_opera_ms/ for methods specified in uti
 ```
 python OPERA-MS-utils.py check_dependency 
 ```
+
+# Dependency
+* python 3
+  * pandas (1.0.3)
+  * scikit-learn (0.22.2)
+
+# Install dependencies
+* pip install pandas==1.0.3
+* pip install scikit-learn==0.22.2
