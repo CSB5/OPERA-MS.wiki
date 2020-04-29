@@ -28,7 +28,7 @@ _Optional parameters_:
 -m, --method: binning method (default: MetaBat2) {metabat2, maxbin2}
 -t, --thread: Number of thread [default value in config file]
 ```
-_Output_:
+_Output_:<br><br>
 Output bins in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/all. OPERA-MS bins are generated with OPERA-MS
 
 ## Read concordance
