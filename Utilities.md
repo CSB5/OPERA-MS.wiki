@@ -34,7 +34,7 @@ _Optional parameters_:
 
 ```
 _Output_:<br><br>
-Output bins in **outdir_in_config/"binner_type(metabat,maxbin2,opera_ms_clusters)"/all**. OPERA-MS bins are generated with OPERA-MS
+**out_dir/"binner_type(metabat,maxbin2,opera_ms_clusters)"/all**. OPERA-MS bins are generated with OPERA-MS
 
 ## read-concordance
 Using Kraken2 to classified raw reads with reference Kraken2 database.<br><br>
@@ -51,8 +51,9 @@ _Optional parameters_:
 -t, --thread:                 Number of thread [default value in config file]
 -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 ```
-Output files: **out_dir/read-concordance/**, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species.<br>
-**out_dir/read-concordance/correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
+_Output_:<br><br>
+**out_dir/read-concordance/**, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species. **correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
+
 
 ## bin-evaluation
 Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/<br><br>
@@ -71,17 +72,19 @@ _Optional parameters_:
 -H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
 -M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
 ```
-Output files: outdir_in_config/binner_type/bin_info.txt, high_quality and medium_quality directories contain high and medium quality bins respectively. binning qualities based on completeness and contamination, contig size, N50.
+_Output_:<br><br>
+**out_dir/binner_type/**, **high_quality** and **medium_quality** directories contain high and medium quality bins respectively. **bin_info.txt** summarized binning qualities bins information.
 
 
 ## novel-species
-Identification of novel genomes from bins, with reference to known genome(MAGs from uhgg) and taxonomic database(GTDB). A representative genome from each species is used.<br><br>
+Identification of novel genomes from bins, with reference to known genome [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017), [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1) and taxonomic database [GTDB](https://gtdb.ecogenomic.org/). A representative genome from each species is used.<br><br>
 
-Novel species is found by finding the closest genome through mash distance,
+For each bin  the closest genome is found using mash distance. Novel genome is defined with the closest genome to the reference with distance > threshold (default 0.05). Finally the novel genomes are then clustered with single linkage hierachical clustering with cutting threshold (default 0.05)
 
 To be executed after binning and bins-evaluation. <br><br>
 
-Output files: output_path/MAGs_info.txt
+_Output_:<br><br>
+**out_path/MAGs_info.txt** sample output:
 
 |ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
 |:---:|:---:|:---: |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -113,10 +116,8 @@ sample line:
 ```
 GCA_002506705.1_genomic.fna.gz    s__MGIIa-K1 sp002506705
 ```
-
-
 ```
-python OPERA-MS-utils.py opera-ms-db --config <config file>
+python OPERA-MS-utils.py opera-ms-db --genomes-dir <genome_path> --taxonomy <taxonomy.txt>  --db-name <reference_genome>
 ```
 _Required parameters_:
 ```
@@ -149,8 +150,14 @@ python OPERA-MS-utils.py check_dependency
 
 # Dependencies
 * python 3
-  * pandas (1.0.3)
-  * scikit-learn (0.22.2)
+  * [pandas](https://pandas.pydata.org/) (tested with version 1.0.3)
+  * [scikit-learn](https://scikit-learn.org/stable/) (tested with version 0.22.2)
+* [Mash](https://github.com/marbl/Mash) - (tested with version 2.2)
+* [Kraken](https://github.com/DerrickWood/kraken2) - (tested with version 2.0.7)
+* [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) - (tested with version 2.12.1)
+* [MaxBin](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.4)
+* [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
+
 
 # Install dependencies
 * pip install pandas==1.0.3
