@@ -145,7 +145,7 @@ _Required parameters_:
 
 Testing of required tools needed in tools_opera_ms/ for methods specified in utility section.
 ```
-python OPERA-MS-utils.py check_dependency 
+python OPERA-MS-utils.py check-dependency 
 ```
 
 # Dependencies
