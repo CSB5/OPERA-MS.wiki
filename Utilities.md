@@ -162,3 +162,4 @@ python OPERA-MS-utils.py check-dependency
 # Install dependencies
 * pip install pandas==1.0.3
 * pip install scikit-learn==0.22.2
+Most of the tools's binary are provided, however [MaxBin](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) needed to be installed by user. After installation, a symbolic link with name OPERA-MS/tools_opera_ms/maxbin should be created and it is point to user installed MaxBin folder. A OPERA-MS/tools_opera_ms/checkm symbolic link should also be created for bin-evaluation method.
