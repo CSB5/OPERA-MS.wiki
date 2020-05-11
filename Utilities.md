@@ -155,11 +155,34 @@ python OPERA-MS-utils.py check-dependency
 * [Mash](https://github.com/marbl/Mash) - (tested with version 2.2)
 * [Kraken](https://github.com/DerrickWood/kraken2) - (tested with version 2.0.7)
 * [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) - (tested with version 2.12.1)
-* [MaxBin](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.4)
+* [MaxBin](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.7)
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 
 # Install dependencies
-* pip install pandas==1.0.3
-* pip install scikit-learn==0.22.2
 Most of the tools's binary are provided, however [MaxBin](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) needed to be installed by user. After installation, a symbolic link with name OPERA-MS/tools_opera_ms/maxbin should be created and it is point to user installed MaxBin folder. A OPERA-MS/tools_opera_ms/checkm symbolic link should also be created for bin-evaluation method.
+
+**MaxBin2 installation guide using conda**
+```
+conda install -c bioconda maxbin2
+```
+After installation, the installed folder should be at /path_to_conda/envs/name_of_envs/opt/MaxBin-x.x.x/ and then a symbolic link should be create 
+```
+ln -s /path_to/anaconda3/envs/name_of_envs/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
+```
+Lastly, MaxBin-x.x.x/setting should be update correctly to be able to use MaxBin2, the required dependencies are in name_of_envs/bin
+
+**CheckM installation guide using conda**
+```
+conda install -c bioconda checkm-genome
+```
+After installation, the installed binary should be at /path_to_conda/envs/name_of_envs/bin/checkm and then a symbolic link should be create 
+```
+ln -s /path_to/anaconda3/envs/name_of_envs/bin/checkm OPERA-MS/tools_opera_ms/
+```
+Lastly, checkm data setRoot should be setup correctly, please refer to: [setup](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm)
+
+**python requirement:**
+
+* pip install pandas==1.0.3
+* pip install scikit-learn==0.22.2<br><br>
