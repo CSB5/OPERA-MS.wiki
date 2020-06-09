@@ -6,7 +6,7 @@ In OPERA-MS version 1.0 the following methods are included, binner, read concord
 # Installation
 After cloning the repository, most of the tools required should be functional, a way to check is to execute the following command. If there are any tools that are not functional, please refer to [**Dependencies**](#dependencies) section for more detail and install accordingly.
 ```
-python OPERA-MS-utils.py check_dependency
+python OPERA-MS-UTILS.py check-dependency
 ```
 To use read-concordance and novel-species, their respective database has to be setup by the following commands
 ```
