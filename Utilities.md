@@ -186,7 +186,7 @@ After installation, the installed folder should be at /path_to_conda/envs/name_o
 ```
 ln -s /path_to/anaconda3/envs/name_of_envs/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
 ```
-Lastly, MaxBin-x.x.x/setting should be update correctly to be able to use MaxBin2, the required dependencies are in name_of_envs/bin
+Finally the maxbin2 "setting" file should be updated as described [here](https://sourceforge.net/projects/maxbin2/files/).
 
 **CheckM installation guide using conda**
 ```
