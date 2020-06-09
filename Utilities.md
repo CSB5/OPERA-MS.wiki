@@ -196,9 +196,9 @@ After installation, the installed binary should be at /path_to_conda/envs/name_o
 ```
 ln -s /path_to/anaconda3/envs/name_of_envs/bin/checkm OPERA-MS/tools_opera_ms/
 ```
-Lastly, checkm data setRoot should be setup correctly, please refer to: [setup](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm)
+Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
-**python requirement:**
+**Python requirements**
 
 * pip install pandas==1.0.3
 * pip install scikit-learn==0.22.2<br><br>
