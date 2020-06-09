@@ -178,23 +178,22 @@ python OPERA-MS-utils.py check-dependency
 # Install dependencies
 Most of the tools's binary are provided, however [MaxBin](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) needed to be installed by user. After installation, a symbolic link with name OPERA-MS/tools_opera_ms/maxbin should be created and it is point to user installed MaxBin folder. A OPERA-MS/tools_opera_ms/checkm symbolic link should also be created for bin-evaluation method.
 
+**Create an OPERA-MS conda environment**
+```
+conda create -n opera-ms python=3.6
+```
+
 **MaxBin2 installation guide using conda**
 ```
 conda install -c bioconda maxbin2
-```
-After installation, the installed folder should be at /path_to_conda/envs/name_of_envs/opt/MaxBin-x.x.x/ and then a symbolic link should be create 
-```
-ln -s /path_to/anaconda3/envs/name_of_envs/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
+ln -s /path_to/anaconda3/envs/opera-ms/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
 ```
 Finally the maxbin2 "setting" file should be updated as described [here](https://sourceforge.net/projects/maxbin2/files/).
 
 **CheckM installation guide using conda**
 ```
 conda install -c bioconda checkm-genome
-```
-After installation, the installed binary should be at /path_to_conda/envs/name_of_envs/bin/checkm and then a symbolic link should be create 
-```
-ln -s /path_to/anaconda3/envs/name_of_envs/bin/checkm OPERA-MS/tools_opera_ms/
+ln -s /path_to/anaconda3/envs/opera-ms/bin/checkm OPERA-MS/tools_opera_ms/
 ```
 Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
