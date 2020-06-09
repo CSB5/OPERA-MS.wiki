@@ -16,20 +16,21 @@ python OPERA-MS-UTILS.py utils-db -db read-concordance
 # novel-species analysis database
 python ../OPERA-MS-UTILS.py utils-db -db novel-species
 ```
-Notice that, 
+
 # Usage
 
 All the OPERA-MS-UTILS commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the OPERA-MS run. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) for a complete description of that file.
 To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the following commands: 
 ```
 cd  test_files
-python ../OPERA-MS-UTILS.py read-concordance RESULTS/opera-ms-utils.config
-python ../OPERA-MS-UTILS.py bin-evaluation --config RESULTS/opera-ms-utils.config\ 
-                                           --binner opera_ms_clusters
+python ../OPERA-MS-UTILS.py read-concordance --config RESULTS/opera-ms-utils.config
+python ../OPERA-MS-UTILS.py bin-evaluation   --config RESULTS/opera-ms-utils.config\ 
+                                             --binner opera_ms_clusters
 python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config\ 
-                                          --out novel_species\ 
-                                          --binner opera_ms_clusters
+                                             --out novel_species\ 
+                                             --binner opera_ms_clusters
 ```
+Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to provide meaningful results.
 
 # OPERA-MS-utils commands
 
