@@ -22,6 +22,7 @@ python OPERA-MS-UTILS.py utils-db -db novel-species
 All the OPERA-MS-UTILS commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the OPERA-MS run. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) for a complete description of that file.
 To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the following commands: 
 ```
+cd  test_files
 python ../OPERA-MS-UTILS.py read-concordance RESULTS/opera-ms-utils.config
 ```
 
