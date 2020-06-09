@@ -12,9 +12,9 @@ If one tool is not functional, please refer to the [**Install dependencies**](#i
 The usage of the tools **read-concordance** and **novel-species**, require databases to be downloaded using the following commands:
 ```
 # read-concordance analysis database
-python OPERA-MS-UTILS.py utils-db -db read-concordance
+python OPERA-MS-UTILS.py utils-db --dbtype read-concordance
 # novel-species analysis database
-python ../OPERA-MS-UTILS.py utils-db -db novel-species
+python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 ```
 
 # Usage
