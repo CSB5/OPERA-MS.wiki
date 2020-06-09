@@ -24,8 +24,11 @@ To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the follow
 ```
 cd  test_files
 python ../OPERA-MS-UTILS.py read-concordance RESULTS/opera-ms-utils.config
-python ../OPERA-MS-UTILS.py bin-evaluation --config RESULTS/opera-ms-utils.config -b opera_ms_clusters
-python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config -o novel_species -b opera_ms_clusters
+python ../OPERA-MS-UTILS.py bin-evaluation --config RESULTS/opera-ms-utils.config\ 
+                                           --binner opera_ms_clusters
+python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config\ 
+                                          --out novel_species\ 
+                                          --binner opera_ms_clusters
 ```
 
 # OPERA-MS-utils commands
