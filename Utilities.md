@@ -32,26 +32,7 @@ python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config \
 ```
 Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to provide meaningful results.
 
-# OPERA-MS-utils commands
-
-## binner
-Binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
-```
-python OPERA-MS-utils.py binner --config <config file>
-```
-_Required parameters_:
-```
--c, --config:         OPERA-MS config file (generated after OPERA-MS run)
-```
-_Optional parameters_:
-```
--t, --thread:         Number of thread [default value in config file]
--m, --method:         binning method (default: MetaBat2) {metabat2, maxbin2}
--s, --sample-name:    provide this if the name of the output folder is not the name of the sample
-
-```
-_Output_:<br><br>
-**out_dir/"binner_type(metabat,maxbin2,opera_ms_clusters)"/all**. OPERA-MS bins are generated with OPERA-MS
+# OPERA-MS-UTILS commands
 
 ## read-concordance
 Using Kraken2 to classified raw reads with reference Kraken2 database.<br><br>
@@ -71,6 +52,24 @@ _Optional parameters_:
 _Output_:<br><br>
 **out_dir/read-concordance/**, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species. **correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
 
+## binner
+Binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
+```
+python OPERA-MS-utils.py binner --config <config file>
+```
+_Required parameters_:
+```
+-c, --config:         OPERA-MS config file (generated after OPERA-MS run)
+```
+_Optional parameters_:
+```
+-t, --thread:         Number of thread [default value in config file]
+-m, --method:         binning method (default: MetaBat2) {metabat2, maxbin2}
+-s, --sample-name:    provide this if the name of the output folder is not the name of the sample
+
+```
+_Output_:<br><br>
+**out_dir/"binner_type(metabat,maxbin2,opera_ms_clusters)"/all**. OPERA-MS bins are generated with OPERA-MS
 
 ## bin-evaluation
 Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/<br><br>
