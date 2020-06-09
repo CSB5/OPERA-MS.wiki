@@ -24,10 +24,10 @@ To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the follow
 ```
 cd  test_files
 python ../OPERA-MS-UTILS.py read-concordance --config RESULTS/opera-ms-utils.config
-python ../OPERA-MS-UTILS.py bin-evaluation   --config RESULTS/opera-ms-utils.config\ 
+python ../OPERA-MS-UTILS.py bin-evaluation   --config RESULTS/opera-ms-utils.config \
                                              --binner opera_ms_clusters
-python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config\ 
-                                             --out novel_species\ 
+python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config \
+                                             --out novel_species \
                                              --binner opera_ms_clusters
 ```
 Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to provide meaningful results.
