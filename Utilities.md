@@ -15,8 +15,6 @@ The usage of the tools **read-concordance** and **novel-species**, require datab
 python OPERA-MS-UTILS.py utils-db -db read-concordance
 # novel-species analysis database
 python ../OPERA-MS-UTILS.py utils-db -db novel-species
-python ../OPERA-MS-UTILS.py bin-evaluation --config RESULTS/opera-ms-utils.config -b opera_ms_clusters
-python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config -o novel_species -b opera_ms_clusters
 ```
 Notice that, 
 # Usage
@@ -26,6 +24,8 @@ To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the follow
 ```
 cd  test_files
 python ../OPERA-MS-UTILS.py read-concordance RESULTS/opera-ms-utils.config
+python ../OPERA-MS-UTILS.py bin-evaluation --config RESULTS/opera-ms-utils.config -b opera_ms_clusters
+python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config -o novel_species -b opera_ms_clusters
 ```
 
 # OPERA-MS-utils commands
