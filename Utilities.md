@@ -49,7 +49,7 @@ Creation of custom genome database used during the OPERA-MS reference based clus
 
 __Usage__
 ```
-python OPERA-MS-utils.py opera-ms-db \
+python OPERA-MS-UTILS.py opera-ms-db \
                          --genomes-dir <genomes> \
                          --taxonomy <taxonomy.txt> \
                          --db-name <DB>
@@ -63,11 +63,11 @@ __Parameters__
 ```
 
 ## read-concordance
-This QC tools compute the correlation between the genus/species abundance profiles of long and short-read data. The tools use [**kraken2**](https://github.com/DerrickWood/kraken2) to compute the abundance profiles.<br><br>
+This QC tools compute the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [**kraken2**](https://github.com/DerrickWood/kraken2).
 
 __Usage__
 ```
-python OPERA-MS-utils.py read-concordance --config <config file>
+python OPERA-MS-UTILS.py read-concordance --config <config file>
 ```
 __Parameters__
 ```
@@ -75,48 +75,43 @@ __Parameters__
 -t, --thread:                 Number of thread [default value in config file]
 -a, --abundance-threshold:    Abundance threshold at which a taxa is considered present[default 0.1]
 ```
-__Output__<br><br>
+__Output__<br>
 The output will will be located in **out_dir/read-concordance/** and will contain the following files:
 * **correlation_value.txt**: provides Pearson correlation at species and genus level 
 * **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
 
-## binner
-Binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
+## binning
+Stream line binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/).
+
+__Usage__
 ```
-python OPERA-MS-utils.py binner --config <config file>
+python OPERA-MS-UTILS.py binning --config <config file>
 ```
-_Required parameters_:
+__Parameters__
 ```
 -c, --config:         OPERA-MS config file (generated after OPERA-MS run)
-```
-_Optional parameters_:
-```
 -t, --thread:         Number of thread [default value in config file]
--m, --method:         binning method (default: MetaBat2) {metabat2, maxbin2}
--s, --sample-name:    provide this if the name of the output folder is not the name of the sample
-
+-b, --binner:         binning method [default: MetaBat2] {metabat2, maxbin2}
+-s, --sample-name:    sample name [default: OPERA-MS output folder]
 ```
-_Output_:<br><br>
-**out_dir/"binner_type(metabat,maxbin2,opera_ms_clusters)"/all**. OPERA-MS bins are generated with OPERA-MS
+__Output__:<br>
+Bins are located in **out_dir/"binner{metabat,maxbin2}"/all**.
 
 ## bin-evaluation
 Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/<br><br>
-
+__Usage__
 ```
-python OPERA-MS-utils.py bin-evaluation --config <config file>
+python OPERA-MS-UTILS.py bin-evaluation --config <config file>
 ```
-_Required parameters_:
+__Parameters__
 ```
 -c, --config:              folder containing bins (FASTA format)
-```
-_Optional parameters_:
-```
 -t, --thread:              Number of thread [default value in config file]
--b, --binner:              Bins for evaluation (default: MetaBat2) {metabat2, maxbin2, opera_ms_clusters}
--H, --high-qual-mags:      Completness and contamination values for high quality genomes (default: 90,5)
--M, --medium-qual-mags:    Completness and contamination values for medium quality genomes (default: 50,10)
+-b, --binner:              Bins for evaluation [default: MetaBat2] {metabat2, maxbin2, opera_ms_clusters}
+-H, --high-qual-mags:      Completeness and contamination values for high quality genomes [default: 90,5]
+-M, --medium-qual-mags:    Completeness and contamination values for medium quality genomes [default: 50,10]
 ```
-_Output_:<br><br>
+__Output__:<br>
 **out_dir/binner_type/**, **high_quality** and **medium_quality** directories contain high and medium quality bins respectively. **bin_info.txt** summarized binning qualities bins information.
 
 
