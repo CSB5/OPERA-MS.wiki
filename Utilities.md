@@ -40,7 +40,7 @@ Notice that we do not provide a test for the **binner** command as the short-rea
 
 
 ## opera-ms-db
-Creation of custom genome database used during the OPERA-MS reference based clustering. The database generation requires a  directory containing all genome files, and a file indication the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] we used to generate the OPERA-MS default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
+Creation of custom genome database used during the OPERA-MS reference based clustering. The generation process requires a  directory containing all the database genome files, and a file indicating the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] used to generate the OPERA-MS default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
 
 _Usage_
 ```
