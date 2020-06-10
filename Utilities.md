@@ -60,7 +60,7 @@ __Parameters__
 -g, --genomes-dir:    Directory that contains genome files
 -x, --taxonomy:       Species name of each genomes
 -d, --db-name:        Database name
--t, --threads:        Number of threads [Default 2]
+-t, --threads:        Number of threads [default: 2]
 ```
 
 ## read-concordance
@@ -73,8 +73,8 @@ python OPERA-MS-UTILS.py read-concordance --config <config file>
 __Parameters__
 ```
 -c, --config:                 OPERA-MS-UTILS config file
--t, --thread:                 Number of threads [default value in config file]
 -a, --abundance-threshold:    Abundance threshold at which a taxa is considered present [default 0.1]
+-t, --thread:                 Number of threads [default: 2]
 ```
 __Output__<br>
 The output will be located in **out_dir/read-concordance/** and will contain the following files:
@@ -91,9 +91,9 @@ python OPERA-MS-UTILS.py binning --config <config file>
 __Parameters__
 ```
 -c, --config:         OPERA-MS-UTILS config file
--t, --thread:         Number of threads [default value in config file]
 -b, --binner:         Binning method [default: MetaBat2] {metabat2, maxbin2}
 -s, --sample-name:    Sample name [default: OPERA-MS output folder]
+-t, --thread:         Number of threads [default: 2]
 ```
 __Output__<br>
 Bins are located in **out_dir/binner{metabat,maxbin2}/all**.
@@ -108,10 +108,10 @@ python OPERA-MS-UTILS.py bin-evaluation --config <config file>
 __Parameters__
 ```
 -c, --config:              folder containing bins (file extension .fasta)
--t, --thread:              Number of threads [default: value in config file]
 -b, --binner:              Bins for evaluation [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -H, --high-qual-mags:      High quality bins completeness and contamination thresholds [default: 90,5]
 -M, --medium-qual-mags:    Medium quality bins completeness and contamination thresholds [default: 50,10]
+-t, --thread:              Number of threads [default: 2]
 ```
 __Output__:<br>
 The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
@@ -132,7 +132,7 @@ __Parameters__
 -b, --binner:               Bins used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
 -c, --cluster-threshold:    Max. distance at which genome belong to the same species [default: 0.05]
--t, --threads:              Number of threads [default value in config file]
+-t, --threads:              Number of threads [default: 2]
 ```
 __Output__:<br>
 The analysis results is summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
