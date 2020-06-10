@@ -151,26 +151,6 @@ _Optional parameters_:
 -t, --threads:              Number of threads
 ```
 
-
-
-## utils-db
-
-Creation of novel species analysis and read concordance database.
-
-```
-python OPERA-MS-utils.py utils-db --dbtype <db_type>
-```
-_Required parameters_:
-```
--db, --dbtype:    Kraken2 or novel species analysis database {kraken2,novel-species}
-```
-## Check installation
-
-Testing of required tools needed in tools_opera_ms/ for methods specified in utility section.
-```
-python OPERA-MS-utils.py check-dependency 
-```
-
 # Dependencies
 * python 3
   * [pandas](https://pandas.pydata.org/) (tested with version 1.0.3)
