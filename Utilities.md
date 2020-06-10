@@ -44,7 +44,9 @@ Creation of custom genome database used during the OPERA-MS reference based clus
 
 _Usage_
 ```
-python OPERA-MS-utils.py opera-ms-db --genomes-dir <genomes> --taxonomy <taxonomy.txt>  --db-name <DB>
+python OPERA-MS-utils.py opera-ms-db --genomes-dir <genomes> \
+                                     --taxonomy <taxonomy.txt> \
+                                     --db-name <DB>
 ```
 _Required parameters_
 ```
@@ -58,23 +60,23 @@ _Optional parameters_
 ```
 
 ## read-concordance
+QC that compute the correlation between the genus/species abundance profile of long and short read. The tools use [**kraken2**]() to compute the abundance profiles.<br><br>
 
-Using Kraken2 to classified raw reads with reference Kraken2 database.<br><br>
-
+__Usage__
 ```
 python OPERA-MS-utils.py read-concordance --config <config file>
 ```
-_Required parameters_:
+_Required parameters_
 ```
 -c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
 ```
-_Optional parameters_:
+_Optional parameters_
 ```
 -t, --thread:                 Number of thread [default value in config file]
 -a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
 ```
-_Output_:<br><br>
-**out_dir/read-concordance/**, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species. **correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
+_Output_<br><br>
+The results files will be located in **out_dir/read-concordance/** and will contain the kraken2 abunance profile for both read technologies, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species. **correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
 
 ## binner
 Binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
