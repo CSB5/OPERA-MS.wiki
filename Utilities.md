@@ -119,7 +119,7 @@ The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clust
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
-Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follow the one describe in [Chng et al.](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genomes/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
+Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follow the one describe in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genomes/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
 The analysis must be executed after the **binning** and **bin-evaluation** commands.
 
 __Usage__
@@ -135,7 +135,7 @@ __Parameters__
 -t, --threads:              Number of threads [default value in config file]
 ```
 __Output__:<br>
-The analysis is summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs_info-file-description) file.
+The analysis results is summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
 
 # Dependencies
 * python 3
