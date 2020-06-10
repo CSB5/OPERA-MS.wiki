@@ -21,7 +21,7 @@ python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 
 # Usage
 
-All the **OPERA-MS-UTILS** commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the **OPERA-MS** assembly. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) for a complete description of that file.
+All the **OPERA-MS-UTILS** commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the **OPERA-MS** assembly. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) wiki for a complete description.
 To test **OPERA-MS-UTILS** commands on the **OPERA-MS** test file, simply use the following commands: 
 ```
 cd  test_files
@@ -41,7 +41,7 @@ python ../OPERA-MS-UTILS.py novel-species \
                             --out novel_species \
                             --binner opera_ms_clusters
 ```
-Notice that we do not provide a test for the **binning** command as the short-read coverage of the **test_files** dataset is too low for **metabat2** and **maxbin2** to obtain meaningful results.
+Notice, that we do not provide a test for the **binning** command as the short-read coverage of the **test_files** dataset is too low for **metabat2** and **maxbin2** to obtain meaningful results.
 
 # OPERA-MS-UTILS commands
 
@@ -77,7 +77,7 @@ __Parameters__
 -a, --abundance-threshold:    Abundance threshold at which a taxa is considered present [default 0.1]
 ```
 __Output__<br>
-The output will will be located in **out_dir/read-concordance/** and will contain the following files:
+The output will be located in **out_dir/read-concordance/** and will contain the following files:
 * **correlation_value.txt**: provides Pearson correlation at species and genus level 
 * **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
 
@@ -90,7 +90,7 @@ python OPERA-MS-UTILS.py binning --config <config file>
 ```
 __Parameters__
 ```
--c, --config:         OPERA-MS config file
+-c, --config:         OPERA-MS-UTILS config file
 -t, --thread:         Number of threads [default value in config file]
 -b, --binner:         Binning method [default: MetaBat2] {metabat2, maxbin2}
 -s, --sample-name:    Sample name [default: OPERA-MS output folder]
@@ -108,7 +108,7 @@ python OPERA-MS-UTILS.py bin-evaluation --config <config file>
 __Parameters__
 ```
 -c, --config:              folder containing bins (file extension .fasta)
--t, --thread:              Number of threads [default value in config file]
+-t, --thread:              Number of threads [default: value in config file]
 -b, --binner:              Bins for evaluation [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -H, --high-qual-mags:      High quality bins completeness and contamination thresholds [default: 90,5]
 -M, --medium-qual-mags:    Medium quality bins completeness and contamination thresholds [default: 50,10]
