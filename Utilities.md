@@ -8,12 +8,13 @@ After cloning the repository, most of the tools required should be functional, a
 ```
 python OPERA-MS-UTILS.py check-dependency
 ```
-If one tool is not functional, please refer to the [**install dependencies**](#install-dependencies) section for a detail installation guide.
+If one tool is not functional, please refer to the [**dependency installation guides**](#dependency-installation-guides).
 
-To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) tools, it is required to download tool specific databases  using the following commands:
+To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) tools, it is required to download tool specific database using the following commands:
 ```
 # read-concordance analysis database
 python OPERA-MS-UTILS.py utils-db --dbtype read-concordance
+
 # novel-species analysis database
 python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 ```
