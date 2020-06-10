@@ -110,8 +110,8 @@ __Parameters__
 -c, --config:              folder containing bins (file extension .fasta)
 -t, --thread:              Number of threads [default value in config file]
 -b, --binner:              Bins for evaluation [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
--H, --high-qual-mags:      Completeness and contamination values for high quality bins [default: 90,5]
--M, --medium-qual-mags:    Completeness and contamination values for medium quality bins [default: 50,10]
+-H, --high-qual-mags:      High quality bins completeness and contamination thresholds [default: 90,5]
+-M, --medium-qual-mags:    Medium quality bins completeness and contamination thresholds [default: 50,10]
 ```
 __Output__:<br>
 The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
@@ -131,7 +131,7 @@ __Parameters__
 -o, --out:                  Output directory
 -b, --binner:               Bins used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
--c, --cluster-threshold:    Distance at which the genome will be clustered in the same species [default: 0.05]
+-c, --cluster-threshold:    Max. distance at which genome belong to the same species [default: 0.05]
 -t, --threads:              Number of threads [default value in config file]
 ```
 __Output__:<br>
