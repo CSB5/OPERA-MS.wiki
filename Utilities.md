@@ -95,7 +95,7 @@ __Parameters__
 -s, --sample-name:    sample name [default: OPERA-MS output folder]
 ```
 __Output__<br>
-Bins are located in **out_dir/"binner{metabat,maxbin2}"/all**.
+Bins are located in **out_dir/binner{metabat,maxbin2}/all**.
 
 ## bin-evaluation
 Streamline bin evaluation using [**CheckM**](https://github.com/Ecogenomics/CheckM).
@@ -109,11 +109,11 @@ __Parameters__
 -c, --config:              folder containing bins (FASTA format)
 -t, --thread:              Number of thread [default value in config file]
 -b, --binner:              Bins for evaluation [default: MetaBat2] {metabat2, maxbin2, opera_ms_clusters}
--H, --high-qual-mags:      Completeness and contamination values for high quality genomes [default: 90,5]
--M, --medium-qual-mags:    Completeness and contamination values for medium quality genomes [default: 50,10]
+-H, --high-qual-mags:      Completeness and contamination values for high quality bins [default: 90,5]
+-M, --medium-qual-mags:    Completeness and contamination values for medium quality bins [default: 50,10]
 ```
 __Output__:<br>
-The output will will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
+The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
 * the **high_quality** and **medium_quality** directories that contains high and medium quality bins respectively
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW0 and various bin assembly features (e.g. completeness, N50, N90, ...)
 
@@ -124,7 +124,19 @@ For each bin  the closest genome is found using mash distance. Novel genome is d
 
 To be executed after binning and bins-evaluation. <br><br>
 
-_Output_:<br><br>
+__Usage__
+```
+python OPERA-MS-UTILS.py novel-species <config file(s)> --out <outdir>
+```
+__Parameters__
+```
+-o, --out:                  Output directory
+-b, --binner:               Bins for novel analysis [default: MetaBat2] {metabat2, maxbin2, opera_ms_clusters}
+-q, --mags-qual:            Quality of the MAGS used [default: high] {medium, high}
+-c, --cluster-threshold:    Distance at which the genome will be clustered in the same species [default: 0.05]
+-t, --threads:              Number of threads [default: 2]
+```
+__Output__:<br>
 **out_path/MAGs_info.txt** sample output:
 
 |ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
@@ -132,23 +144,6 @@ _Output_:<br><br>
 | sample1_bin.80 | HIGH | 100.0 | 0.81 | 2200888 | 2  | 1968356 | 1968356 | Collinsella_aerofaciens_E | GCF_001404695.1_genomic.fna.gz | 0.052117   | UMGS1597.fa.gz                            | 0.0370023  | KNOWN | NA |
 | sample1_bin.8  | HIGH | 99.28 | 0.96 | 2184860 | 12 | 275744  | 473603  | Alistipes_putredinis      | GCF_000154465.1_genomic.fna.gz | 0.00645455 | 2318_XieH_2016__YSZC12003_35654__bin.7.fa | 0.0219276  | KNOWN | NA |
 | sample2_bin.16 | HIGH | 99.33 | 0.69 | 2183735 | 21 | 240563  | 611603  | RUG013_sp001486445        | GCF_001486445.1_genomic.fna.gz | 0.0642645  | UMGS1293.fa.gz                            | 0.25242     | NOVEL | NS_135 |
-
-
-```
-python OPERA-MS-utils.py novel-species <config file(s)> --out <outdir>
-```
-_Required parameters_:
-```
-
--o, --out:                  Output directory
-```
-_Optional parameters_:
-```
--b, --binner:               Bins for novel analysis (default: MetaBat2) {metabat2, maxbin2}
--q, --mags-qual:            Quality of the MAGS used (default: high)
--c, --cluster-threshold:    Distance at which the genome will be clustered in the same species (default: 0.05)
--t, --threads:              Number of threads
-```
 
 # Dependencies
 * python 3
@@ -160,30 +155,28 @@ _Optional parameters_:
 * [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.7)
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
-
 # Install dependencies
-Most of the tools's binary are provided, however [MaxBin](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) needed to be installed by user. After installation, a symbolic link with name OPERA-MS/tools_opera_ms/maxbin should be created and it is point to user installed MaxBin folder. A OPERA-MS/tools_opera_ms/checkm symbolic link should also be created for bin-evaluation method.
+Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you need to create a symbolic link with with the tool name (**maxbin** and/or **checkm**) in the **OPERA-MS/tools_opera_ms/** directory. If not, following the installation guide should provides the necessary commands and hints for an easy install of the dependencies.
 
-**Create an OPERA-MS conda environment**
+<br>**Create an OPERA-MS conda environment**
 ```
 conda create -n opera-ms python=3.6
 ```
 
-**MaxBin2 installation guide using conda**
+<br>**MaxBin2 installation using conda**
 ```
 conda install -c bioconda maxbin2
 ln -s /path_to/anaconda3/envs/opera-ms/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
 ```
 Finally the maxbin2 "setting" file should be updated as described [here](https://sourceforge.net/projects/maxbin2/files/).
 
-**CheckM installation guide using conda**
+<br>**CheckM installation using conda**
 ```
 conda install -c bioconda checkm-genome
 ln -s /path_to/anaconda3/envs/opera-ms/bin/checkm OPERA-MS/tools_opera_ms/
 ```
 Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
-**Python requirements**
-
+<br>**Python libraries installation**
 * pip install pandas==1.0.3
 * pip install scikit-learn==0.22.2<br><br>
