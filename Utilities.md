@@ -115,7 +115,7 @@ __Parameters__
 ```
 __Output__:<br>
 The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
-* the **high_quality** and **medium_quality** directories with that include high and medium quality bins respectively
+* the **high_quality** and **medium_quality** directories that include high and medium quality bins respectively
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
