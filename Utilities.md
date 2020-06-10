@@ -24,59 +24,61 @@ All the OPERA-MS-UTILS commands are using the config file **out_dir/opera-ms-uti
 To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the following commands: 
 ```
 cd  test_files
+
 # read-concordance analysis
-python ../OPERA-MS-UTILS.py read-concordance --config RESULTS/opera-ms-utils.config
+python ../OPERA-MS-UTILS.py read-concordance \
+                            --config RESULTS/opera-ms-utils.config
+
 # bin-evalutation analysis
-python ../OPERA-MS-UTILS.py bin-evaluation   --config RESULTS/opera-ms-utils.config \
-                                             --binner opera_ms_clusters
+python ../OPERA-MS-UTILS.py bin-evaluation \
+                            --config RESULTS/opera-ms-utils.config \
+                            --binner opera_ms_clusters
+
 #novel-species identification analysis
-python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config \
-                                             --out novel_species \
-                                             --binner opera_ms_clusters
+python ../OPERA-MS-UTILS.py novel-species \
+                            RESULTS/opera-ms-utils.config \
+                            --out novel_species \
+                            --binner opera_ms_clusters
 ```
-Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to provide meaningful results.
+Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to obtain meaningful results.
 
 # OPERA-MS-UTILS commands
-
 
 ## opera-ms-db
 Creation of custom genome database used during the OPERA-MS reference based clustering. The generation process requires a  directory containing all the database genome files, and a file indicating the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] used to generate the OPERA-MS default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
 
-_Usage_
+__Usage__
 ```
-python OPERA-MS-utils.py opera-ms-db --genomes-dir <genomes> \
-                                     --taxonomy <taxonomy.txt> \
-                                     --db-name <DB>
+python OPERA-MS-utils.py opera-ms-db \
+                         --genomes-dir <genomes> \
+                         --taxonomy <taxonomy.txt> \
+                         --db-name <DB>
 ```
-_Required parameters_
+__Parameters__
 ```
 -g, --genomes-dir:    Directory that contains genome files
 -x, --taxonomy:       Species name of each genomes
 -d, --db-name:        Database name
-```
-_Optional parameters_
-```
 -t, --threads:        Number of threads [Default 2]
 ```
 
 ## read-concordance
-QC that compute the correlation between the genus/species abundance profile of long and short read. The tools use [**kraken2**]() to compute the abundance profiles.<br><br>
+This QC tools compute the correlation between the genus/species abundance profiles of long and short-read data. The tools use [**kraken2**](https://github.com/DerrickWood/kraken2) to compute the abundance profiles.<br><br>
 
 __Usage__
 ```
 python OPERA-MS-utils.py read-concordance --config <config file>
 ```
-_Required parameters_
+__Parameters__
 ```
--c, --config:                 OPERA-MS config file (generated after OPERA-MS run)
-```
-_Optional parameters_
-```
+-c, --config:                 OPERA-MS-UTILS config file
 -t, --thread:                 Number of thread [default value in config file]
--a, --abundance-threshold:    Lower percentage abundance threshold [default 0.1]
+-a, --abundance-threshold:    Abundance threshold at which a taxa is considered present[default 0.1]
 ```
-_Output_<br><br>
-The results files will be located in **out_dir/read-concordance/** and will contain the kraken2 abunance profile for both read technologies, reads classification at species and genus level, output contains short reads and long reads abundance comparison for each species. **correlation_value.txt**, provides Pearson correlation and species and genus level between long and short reads
+__Output__<br><br>
+The output will will be located in **out_dir/read-concordance/** and will contain the following files:
+* **correlation_value.txt**: provides Pearson correlation at species and genus level 
+* **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
 
 ## binner
 Binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
@@ -156,9 +158,9 @@ _Optional parameters_:
   * [pandas](https://pandas.pydata.org/) (tested with version 1.0.3)
   * [scikit-learn](https://scikit-learn.org/stable/) (tested with version 0.22.2)
 * [Mash](https://github.com/marbl/Mash) - (tested with version 2.2)
-* [Kraken](https://github.com/DerrickWood/kraken2) - (tested with version 2.0.7)
+* [Kraken2](https://github.com/DerrickWood/kraken2) - (tested with version 2.0.7)
 * [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) - (tested with version 2.12.1)
-* [MaxBin](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.7)
+* [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.7)
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 
