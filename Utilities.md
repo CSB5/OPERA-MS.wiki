@@ -81,7 +81,7 @@ The output will will be located in **out_dir/read-concordance/** and will contai
 * **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
 
 ## binning
-Stream line binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/).
+Streamline binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/).
 
 __Usage__
 ```
@@ -94,11 +94,12 @@ __Parameters__
 -b, --binner:         binning method [default: MetaBat2] {metabat2, maxbin2}
 -s, --sample-name:    sample name [default: OPERA-MS output folder]
 ```
-__Output__:<br>
+__Output__<br>
 Bins are located in **out_dir/"binner{metabat,maxbin2}"/all**.
 
 ## bin-evaluation
-Using CheckM to evaluate metagenomic bins. Output in outdir_in_config/"binner_type (metabat,maxbin2,opera_ms_clusters)"/<br><br>
+Streamline bin evaluation using [**CheckM**](https://github.com/Ecogenomics/CheckM).
+
 __Usage__
 ```
 python OPERA-MS-UTILS.py bin-evaluation --config <config file>
@@ -112,8 +113,9 @@ __Parameters__
 -M, --medium-qual-mags:    Completeness and contamination values for medium quality genomes [default: 50,10]
 ```
 __Output__:<br>
-**out_dir/binner_type/**, **high_quality** and **medium_quality** directories contain high and medium quality bins respectively. **bin_info.txt** summarized binning qualities bins information.
-
+The output will will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
+* the **high_quality** and **medium_quality** directories that contains high and medium quality bins respectively
+* **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW0 and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
 Identification of novel genomes from bins, with reference to known genome [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017), [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1) and taxonomic database [GTDB](https://gtdb.ecogenomic.org/). A representative genome from each species is used.<br><br>
