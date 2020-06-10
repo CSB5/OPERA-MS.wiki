@@ -39,15 +39,12 @@ Notice that we do not provide a test for the **binner** command as the short-rea
 # OPERA-MS-UTILS commands
 
 
-## OPERA-MS-db
-Creation of reference database for OPERA-MS assembly. User should provide a directories that contains all genome files, and a taxonomy file that describe the taxonomy information. The first column of the taxonomy file should contains the genome names identical to the genomes in the folder provided. Second column is the taxonomy information of the genome.
+## opera-ms-db
+Creation of custom genome database used during the OPERA-MS reference based clustering. The database generation requires a  directory containing all genome files, and a file indication the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] we used to generate the OPERA-MS default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
 
-sample line: 
+_Usage_
 ```
-GCA_002506705.1_genomic.fna.gz    s__MGIIa-K1 sp002506705
-```
-```
-python OPERA-MS-utils.py opera-ms-db --genomes-dir <genome_path> --taxonomy <taxonomy.txt>  --db-name <reference_genome>
+python OPERA-MS-utils.py opera-ms-db --genomes-dir <genomes> --taxonomy <taxonomy.txt>  --db-name <DB>
 ```
 _Required parameters_:
 ```
