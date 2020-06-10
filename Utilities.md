@@ -119,9 +119,7 @@ The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clust
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
-Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1).
-
-The procedure follow the one describe in [Chng et al.](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genome/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
+Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follow the one describe in [Chng et al.](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genomes/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
 The analysis must be executed after the **binning** and **bin-evaluation** commands.
 
 __Usage__
@@ -131,20 +129,13 @@ python OPERA-MS-UTILS.py novel-species <config file(s)> --out <outdir>
 __Parameters__
 ```
 -o, --out:                  Output directory
--b, --binner:               Bin used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
+-b, --binner:               Bins used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
 -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species [default: 0.05]
--t, --threads:              Number of threads [default: 2]
+-t, --threads:              Number of threads [default value in config file]
 ```
 __Output__:<br>
-**out_path/MAGs_info.txt** sample output:
-
-|ID|Status| Completness| Contamination|Size|#_contigs|Contig_N50|Longest_contig|Closest tax species|Closest tax genome|Distance to closest tax genome|Closest genome|Distance to closest genome|Novel status|Novel species ID|
-|:---:|:---:|:---: |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| sample1_bin.80 | HIGH | 100.0 | 0.81 | 2200888 | 2  | 1968356 | 1968356 | Collinsella_aerofaciens_E | GCF_001404695.1_genomic.fna.gz | 0.052117   | UMGS1597.fa.gz                            | 0.0370023  | KNOWN | NA |
-| sample1_bin.8  | HIGH | 99.28 | 0.96 | 2184860 | 12 | 275744  | 473603  | Alistipes_putredinis      | GCF_000154465.1_genomic.fna.gz | 0.00645455 | 2318_XieH_2016__YSZC12003_35654__bin.7.fa | 0.0219276  | KNOWN | NA |
-| sample2_bin.16 | HIGH | 99.33 | 0.69 | 2183735 | 21 | 240563  | 611603  | RUG013_sp001486445        | GCF_001486445.1_genomic.fna.gz | 0.0642645  | UMGS1293.fa.gz                            | 0.25242     | NOVEL | NS_135 |
-
+The analysis is summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs_info-file-description) file.
 
 # Dependencies
 * python 3
