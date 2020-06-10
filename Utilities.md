@@ -46,18 +46,19 @@ _Usage_
 ```
 python OPERA-MS-utils.py opera-ms-db --genomes-dir <genomes> --taxonomy <taxonomy.txt>  --db-name <DB>
 ```
-_Required parameters_:
+_Required parameters_
 ```
 -g, --genomes-dir:    Directory that contains genome files
 -x, --taxonomy:       Species name of each genomes
 -d, --db-name:        Database name
 ```
-_Optional parameters_:
+_Optional parameters_
 ```
 -t, --threads:        Number of threads [Default 2]
 ```
 
 ## read-concordance
+
 Using Kraken2 to classified raw reads with reference Kraken2 database.<br><br>
 
 ```
