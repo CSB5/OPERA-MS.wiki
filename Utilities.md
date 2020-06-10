@@ -35,7 +35,7 @@ python ../OPERA-MS-UTILS.py bin-evaluation \
                             --config RESULTS/opera-ms-utils.config \
                             --binner opera_ms_clusters
 
-#novel-species identification analysis
+# novel-species identification analysis
 python ../OPERA-MS-UTILS.py novel-species \
                             RESULTS/opera-ms-utils.config \
                             --out novel_species \
