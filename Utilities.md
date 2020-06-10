@@ -21,8 +21,8 @@ python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 
 # Usage
 
-All the OPERA-MS-UTILS commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the OPERA-MS run. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) for a complete description of that file.
-To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the following commands: 
+All the **OPERA-MS-UTILS** commands are using the config file **out_dir/opera-ms-utils.config** which is automatically generated during the **OPERA-MS** assembly. Refer to [Configuration file](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) for a complete description of that file.
+To test **OPERA-MS-UTILS** commands on the **OPERA-MS** test file, simply use the following commands: 
 ```
 cd  test_files
 
@@ -41,12 +41,12 @@ python ../OPERA-MS-UTILS.py novel-species \
                             --out novel_species \
                             --binner opera_ms_clusters
 ```
-Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to obtain meaningful results.
+Notice that we do not provide a test for the **binning** command as the short-read coverage of the **test_files** dataset is too low for **metabat2** and **maxbin2** to obtain meaningful results.
 
 # OPERA-MS-UTILS commands
 
 ## opera-ms-db
-Creation of custom genome database used during the OPERA-MS reference based clustering. The generation process requires a  directory containing all the database genome files, and a file indicating the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] used to generate the OPERA-MS default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
+Creation of custom genome database used during the **OPERA-MS** reference based clustering. The generation process requires a  directory containing all the database genome files, and a file indicating the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the (taxonomy file)[] used to generate the **OPERA-MS** default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
 
 __Usage__
 ```
@@ -64,7 +64,7 @@ __Parameters__
 ```
 
 ## read-concordance
-This QC tools compute the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [**kraken2**](https://github.com/DerrickWood/kraken2).
+This QC tools computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [**kraken2**](https://github.com/DerrickWood/kraken2).
 
 __Usage__
 ```
@@ -73,8 +73,8 @@ python OPERA-MS-UTILS.py read-concordance --config <config file>
 __Parameters__
 ```
 -c, --config:                 OPERA-MS-UTILS config file
--t, --thread:                 Number of thread [default value in config file]
--a, --abundance-threshold:    Abundance threshold at which a taxa is considered present[default 0.1]
+-t, --thread:                 Number of threads [default value in config file]
+-a, --abundance-threshold:    Abundance threshold at which a taxa is considered present [default 0.1]
 ```
 __Output__<br>
 The output will will be located in **out_dir/read-concordance/** and will contain the following files:
@@ -90,10 +90,10 @@ python OPERA-MS-UTILS.py binning --config <config file>
 ```
 __Parameters__
 ```
--c, --config:         OPERA-MS config file (generated after OPERA-MS run)
--t, --thread:         Number of thread [default value in config file]
--b, --binner:         binning method [default: MetaBat2] {metabat2, maxbin2}
--s, --sample-name:    sample name [default: OPERA-MS output folder]
+-c, --config:         OPERA-MS config file
+-t, --thread:         Number of threads [default value in config file]
+-b, --binner:         Binning method [default: MetaBat2] {metabat2, maxbin2}
+-s, --sample-name:    Sample name [default: OPERA-MS output folder]
 ```
 __Output__<br>
 Bins are located in **out_dir/binner{metabat,maxbin2}/all**.
@@ -107,16 +107,16 @@ python OPERA-MS-UTILS.py bin-evaluation --config <config file>
 ```
 __Parameters__
 ```
--c, --config:              folder containing bins (FASTA format)
--t, --thread:              Number of thread [default value in config file]
--b, --binner:              Bins for evaluation [default: MetaBat2] {metabat2, maxbin2, opera_ms_clusters}
+-c, --config:              folder containing bins (file extension .fasta)
+-t, --thread:              Number of threads [default value in config file]
+-b, --binner:              Bins for evaluation [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -H, --high-qual-mags:      Completeness and contamination values for high quality bins [default: 90,5]
 -M, --medium-qual-mags:    Completeness and contamination values for medium quality bins [default: 50,10]
 ```
 __Output__:<br>
 The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/** and will contains:
-* the **high_quality** and **medium_quality** directories that contains high and medium quality bins respectively
-* **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW0 and various bin assembly features (e.g. completeness, N50, N90, ...)
+* the **high_quality** and **medium_quality** directories with that include high and medium quality bins respectively
+* **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
 Identification of novel genomes from bins, with reference to known genome [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017), [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1) and taxonomic database [GTDB](https://gtdb.ecogenomic.org/). A representative genome from each species is used.<br><br>
@@ -132,8 +132,8 @@ python OPERA-MS-UTILS.py novel-species <config file(s)> --out <outdir>
 __Parameters__
 ```
 -o, --out:                  Output directory
--b, --binner:               Bins for novel analysis [default: MetaBat2] {metabat2, maxbin2, opera_ms_clusters}
--q, --mags-qual:            Quality of the MAGS used [default: high] {medium, high}
+-b, --binner:               Bin used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
+-q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
 -c, --cluster-threshold:    Distance at which the genome will be clustered in the same species [default: 0.05]
 -t, --threads:              Number of threads [default: 2]
 ```
