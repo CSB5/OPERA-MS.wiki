@@ -1,14 +1,14 @@
 # Introduction
 A helper tool is presented to help users to perform essential metagenomic analysis conveniently. This tool can be used after OPERA-MS assembly to identify bins, quality of bins, read classification and identification of novel species.
 
-In OPERA-MS version 1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
+In **OPERA-MS** v1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
 
 # Installation
 After cloning the repository, most of the tools required should be functional, a way to check is to execute the following command.
 ```
 python OPERA-MS-UTILS.py check-dependency
 ```
-If one tool is not functional, please refer to the [**dependency installation guides**](#dependency-installation-guides).
+If one tool is not functional, please refer to the [**dependency installation guide**](#dependency-installation-guide).
 
 To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) tools, it is required to download tool specific database using the following commands:
 ```
@@ -119,11 +119,10 @@ The output will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clust
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
-Identification of novel genomes from bins, with reference to known genome [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017), [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1) and taxonomic database [GTDB](https://gtdb.ecogenomic.org/). A representative genome from each species is used.<br><br>
+Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1).
 
-For each bin  the closest genome is found using mash distance. Novel genome is defined with the closest genome to the reference with distance > threshold (default 0.05). Finally the novel genomes are then clustered with single linkage hierachical clustering with cutting threshold (default 0.05)
-
-To be executed after binning and bins-evaluation. <br><br>
+The procedure follow the one describe in [Chng et al.](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genome/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
+The analysis must be executed after the **binning** and **bin-evaluation** commands.
 
 __Usage__
 ```
@@ -146,6 +145,7 @@ __Output__:<br>
 | sample1_bin.8  | HIGH | 99.28 | 0.96 | 2184860 | 12 | 275744  | 473603  | Alistipes_putredinis      | GCF_000154465.1_genomic.fna.gz | 0.00645455 | 2318_XieH_2016__YSZC12003_35654__bin.7.fa | 0.0219276  | KNOWN | NA |
 | sample2_bin.16 | HIGH | 99.33 | 0.69 | 2183735 | 21 | 240563  | 611603  | RUG013_sp001486445        | GCF_001486445.1_genomic.fna.gz | 0.0642645  | UMGS1293.fa.gz                            | 0.25242     | NOVEL | NS_135 |
 
+
 # Dependencies
 * python 3
   * [pandas](https://pandas.pydata.org/) (tested with version 1.0.3)
@@ -156,7 +156,7 @@ __Output__:<br>
 * [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) - (tested with version 2.2.7)
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
-# Dependency installation guides
+# Dependency installation guide
 Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you need to create a symbolic link with with the tool name (**maxbin** and/or **checkm**) in the **OPERA-MS/tools_opera_ms/** directory. If not, following the installation guide should provides the necessary commands and hints for an easy install of the dependencies.
 
 <br>**Create an OPERA-MS conda environment**
