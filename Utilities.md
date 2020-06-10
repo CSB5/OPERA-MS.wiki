@@ -8,8 +8,9 @@ After cloning the repository, most of the tools required should be functional, a
 ```
 python OPERA-MS-UTILS.py check-dependency
 ```
-If one tool is not functional, please refer to the [**Install dependencies**](#install-dependencies) section for a detail installation guide.
-The usage of the tools **read-concordance** and **novel-species**, require databases to be downloaded using the following commands:
+If one tool is not functional, please refer to the [**install dependencies**](#install-dependencies) section for a detail installation guide.
+
+To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) tools, it is required to download tool specific databases  using the following commands:
 ```
 # read-concordance analysis database
 python OPERA-MS-UTILS.py utils-db --dbtype read-concordance
@@ -23,9 +24,12 @@ All the OPERA-MS-UTILS commands are using the config file **out_dir/opera-ms-uti
 To test OPERA-MS-UTILS commands on the OPERA-MS test file, simply use the following commands: 
 ```
 cd  test_files
+# read-concordance analysis
 python ../OPERA-MS-UTILS.py read-concordance --config RESULTS/opera-ms-utils.config
+# bin-evalutation analysis
 python ../OPERA-MS-UTILS.py bin-evaluation   --config RESULTS/opera-ms-utils.config \
                                              --binner opera_ms_clusters
+#novel-species identification analysis
 python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config \
                                              --out novel_species \
                                              --binner opera_ms_clusters
@@ -33,6 +37,28 @@ python ../OPERA-MS-UTILS.py novel-species RESULTS/opera-ms-utils.config \
 Notice that we do not provide a test for the **binner** command as the short-read coverage of the **test_files** are too low for **metabat2** and **maxbin2** to provide meaningful results.
 
 # OPERA-MS-UTILS commands
+
+
+## OPERA-MS-db
+Creation of reference database for OPERA-MS assembly. User should provide a directories that contains all genome files, and a taxonomy file that describe the taxonomy information. The first column of the taxonomy file should contains the genome names identical to the genomes in the folder provided. Second column is the taxonomy information of the genome.
+
+sample line: 
+```
+GCA_002506705.1_genomic.fna.gz    s__MGIIa-K1 sp002506705
+```
+```
+python OPERA-MS-utils.py opera-ms-db --genomes-dir <genome_path> --taxonomy <taxonomy.txt>  --db-name <reference_genome>
+```
+_Required parameters_:
+```
+-g, --genomes-dir:    Directory that contains genome files
+-x, --taxonomy:       Species name of each genomes
+-d, --db-name:        Database name
+```
+_Optional parameters_:
+```
+-t, --threads:        Number of threads [Default 2]
+```
 
 ## read-concordance
 Using Kraken2 to classified raw reads with reference Kraken2 database.<br><br>
@@ -125,26 +151,7 @@ _Optional parameters_:
 -t, --threads:              Number of threads
 ```
 
-## OPERA-MS-db
-Creation of reference database for OPERA-MS assembly. User should provide a directories that contains all genome files, and a taxonomy file that describe the taxonomy information. The first column of the taxonomy file should contains the genome names identical to the genomes in the folder provided. Second column is the taxonomy information of the genome.
 
-sample line: 
-```
-GCA_002506705.1_genomic.fna.gz    s__MGIIa-K1 sp002506705
-```
-```
-python OPERA-MS-utils.py opera-ms-db --genomes-dir <genome_path> --taxonomy <taxonomy.txt>  --db-name <reference_genome>
-```
-_Required parameters_:
-```
--g, --genomes-dir:    Directory that contains genome files
--x, --taxonomy:       Species name of each genomes
--d, --db-name:        Database name
-```
-_Optional parameters_:
-```
--t, --threads:        Number of threads [Default 2]
-```
 
 ## utils-db
 
