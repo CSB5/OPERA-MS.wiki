@@ -77,7 +77,7 @@ __Parameters__
 -t, --thread:                 Number of threads [default: 2]
 ```
 __Output__<br>
-Outputs will be located in **out_dir/read-concordance/**:
+Outputs will be located in **out_dir/read-concordance**:
 * **correlation_value.txt**: provides Pearson correlation at species and genus level 
 * **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
 
@@ -114,7 +114,7 @@ __Parameters__
 -t, --thread:              Number of threads [default: 2]
 ```
 __Output__:<br>
-Outputs will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}/**:
+Outputs will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}**:
 * **high_quality** and **medium_quality** directories that include the high and medium quality bins sequences
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
