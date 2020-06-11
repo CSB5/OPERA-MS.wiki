@@ -11,9 +11,9 @@
 | **Closest_GTDB_species** | Species name of the closest genome in GTDB |
 | **Closest_GTDB_genome** | Closest genome in GTDB |
 | **Distance_to_closest_GTDB_genome** | Mash distance of the closest GTDB genome |
-| **Closest_MAGs** | Closest MAGs in the reference database |
-| **Distance_to_closest_MAGs** | Mash distance of the closest MAGs |
+| **Closest_MAGs** | Closest MAG in the reference databases |
+| **Distance_to_closest_MAGs** | Mash distance of the closest MAG |
 | **Novel_status** | Novel MAG status (KNOWN, NOVEL) | 
-| **Novel_species_ID** | Novel species cluster ID of novel MAGs (NA if KNOWN MAGs) |
+| **Novel_species_ID** | Novel species cluster ID of novel MAG (NA if KNOWN MAG) |
 
 
