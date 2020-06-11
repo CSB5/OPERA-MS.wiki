@@ -148,7 +148,7 @@ The analysis results is summarized in [**out_path/MAGs_info.txt**](https://githu
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 # Dependency installation guide
-Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you need to create a symbolic link with with the tool name (**maxbin** and/or **checkm**) in the **OPERA-MS/tools_opera_ms/** directory. If not, following the installation guide should provides the necessary commands and hints for an easy install of the dependencies.
+Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you need to create a symbolic link with with the tool name (**maxbin** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory. If not, following the installation guide should provides the necessary commands and hints for an easy installation of the dependencies.
 
 <br>**Create an OPERA-MS conda environment**
 ```
