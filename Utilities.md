@@ -1,5 +1,5 @@
 # Introduction
-**OPERA-MS-UTILS** provides different utilities to:
+**OPERA-MS-UTILS** provides different utilities to customize tour **OPERA-MS** assembly, QC reads from different technologies and perform essential metagenomic analysis conveniently:
 * generate a custom database used during OPERA-MS reference based clustering: [**opera-ms-db**](#opera-ms-db)
 * QC reads rfom different technology and compute their abundance profile correlation: [**read-concordance**](#read-concordance)
 * bin OPERA-MS contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/): [**binning**](#binning)
@@ -67,7 +67,7 @@ __Parameters__
 ```
 
 ## read-concordance
-This QC tools computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [**kraken2**](https://github.com/DerrickWood/kraken2).
+This QC tools computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [Kraken2](https://github.com/DerrickWood/kraken2).
 
 __Usage__
 ```
@@ -102,7 +102,7 @@ __Output__<br>
 Bins are located in **out_dir/binner{metabat,maxbin2}/all**.
 
 ## bin-evaluation
-Streamline bin evaluation using [**CheckM**](https://github.com/Ecogenomics/CheckM).
+Streamline bin evaluation using [CheckM](https://github.com/Ecogenomics/CheckM).
 
 __Usage__
 ```
