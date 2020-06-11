@@ -1,7 +1,7 @@
 # Introduction
 **OPERA-MS-UTILS** provides different utilities to customize **OPERA-MS** assembly, QC reads from different technologies and perform essential metagenomic analysis conveniently:
 * [**opera-ms-db**](#opera-ms-db): generate a custom database used during OPERA-MS reference based clustering
-* [**read-concordance**](#read-concordance): QC reads from different technologies and compute their abundance profile correlation
+* [**read-concordance**](#read-concordance): compute the abundance profile correlation between long and short-reads
 * [**binning**](#binning): bin OPERA-MS contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
 * [**bin-evaluation**](#bin-evaluation): assess the bin quality with [CheckM](https://github.com/Ecogenomics/CheckM)
 * [**novel-species**](#novel-species) identify novel species
@@ -126,7 +126,7 @@ Outputs will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
-Identification of **OPERA-MS** MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB v89.0](https://gtdb.ecogenomic.org/) and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follows the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each **OPERA-MS** MAG is compared with the reference genomes/MAGs with the [Mash](https://github.com/marbl/Mash) distance. **OPERA-MS** MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with Mash distance) to identify species-level clusters at distance 0.05.<br>
+Identification of **OPERA-MS** MAGs most closely related species and identification of novel species by comparison with representative genomes from [GTDB v89.0](https://gtdb.ecogenomic.org/) and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follows the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each **OPERA-MS** MAG is compared with the reference genomes/MAGs with the [Mash](https://github.com/marbl/Mash) distance. **OPERA-MS** MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with Mash distance) to identify species-level clusters at distance 0.05.<br>
 The analysis must be executed after the [**binning**](#binning) and [**bin-evaluation**](#bin-evaluation) commands.
 
 __Usage__
