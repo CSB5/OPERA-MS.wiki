@@ -4,7 +4,7 @@
 * [**read-concordance**](#read-concordance): compute the abundance profile correlation between long and short-reads
 * [**binning**](#binning): bin OPERA-MS contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
 * [**bin-evaluation**](#bin-evaluation): assess the bin quality with [CheckM](https://github.com/Ecogenomics/CheckM)
-* [**novel-species**](#novel-species) identify novel species
+* [**novel-species**](#novel-species) identification of **OPERA-MS** MAGs most closely related species and identification of novel species
 
 # Installation
 After cloning the repository, most of the tools should be functional. To identify which tools are functional/non-functional, and to know for which utility command they are required, you can use the following command:
