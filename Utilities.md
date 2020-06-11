@@ -173,5 +173,7 @@ ln -s /path_to/anaconda3/envs/opera-ms/bin/checkm OPERA-MS/tools_opera_ms/
 Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
 <br>**Python libraries installation**
-* pip install pandas==1.0.3
-* pip install scikit-learn==0.22.2<br><br>
+```
+pip install pandas==1.0.3
+pip install scikit-learn==0.22.2
+```
