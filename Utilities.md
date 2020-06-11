@@ -1,10 +1,13 @@
 # Introduction
-A helper tool is presented to help users to perform essential metagenomic analysis conveniently. This tool can be used after OPERA-MS assembly to identify bins, quality of bins, read classification and identification of novel species.
-
-In **OPERA-MS** v1.0 the following methods are included, binner, read concordance, bins evaluation, novel species analysis and data base creation (for read concordance and novel species analysis).
+**OPERA-MS-UTILS** provides different utilities to:
+* generate a custom database used during OPERA-MS reference based clustering: [**opera-ms-db**](#opera-ms-db)
+* QC reads rfom different technology and compute their abundance profile correlation: [**read-concordance**][#read-concordance]
+* bin OPERA-MS contigs using **mtabat2** or **maxbin2**: [**binning**](#binning)
+* assess the bin quality of the assembly with checkM: [**bin-evaluation**](#bin-evaluation)
+* identify novel species [**novel-species**](#novel-species)
 
 # Installation
-After cloning the repository, most of the tools required should be functional, a way to check is to execute the following command.
+After cloning the repository, most of the tools required should be functional. To identify which tools are functional/non-functional, and to know for which utility function they are required, you can use the following command:
 ```
 python OPERA-MS-UTILS.py check-dependency
 ```
