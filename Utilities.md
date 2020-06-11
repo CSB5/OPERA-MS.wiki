@@ -44,7 +44,7 @@ python ../OPERA-MS-UTILS.py novel-species \
                             --out novel_species \
                             --binner opera_ms_clusters
 ```
-Notice, that we do not provide a test for the **binning** command as the short-read coverage of the **test_files** dataset is too low for **metabat2** and **maxbin2** to obtain meaningful results.
+Notice, that we do not provide a test for the **binning** command as the short-read coverage of the **test_files** dataset is too low for [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) and [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) to obtain meaningful results.
 
 # OPERA-MS-UTILS commands
 
@@ -122,7 +122,7 @@ Outputs will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters
 * **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
 
 ## novel-species
-Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follow the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genomes/MAGs with the [**Mash**](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with **Mash** distance) to identify species-level clusters at distance 0.05.<br>
+Identification of MAGs most closely related species and identification of novel species MAGs by comparison with representative genomes from [GTDB](https://gtdb.ecogenomic.org/) v89.0 and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follow the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each MAGs is compared with the reference genomes/MAGs with the [Mash](https://github.com/marbl/Mash) distance. MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with Mash distance) to identify species-level clusters at distance 0.05.<br>
 The analysis must be executed after the **binning** and **bin-evaluation** commands.
 
 __Usage__
@@ -134,7 +134,7 @@ __Parameters__
 -o, --out:                  Output directory
 -b, --binner:               Bins used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
--c, --cluster-threshold:    Max. distance at which genome belong to the same species [default: 0.05]
+-c, --cluster-threshold:    Maximum distance at which 2 genomes are considered of the same species [default: 0.05]
 -t, --threads:              Number of threads [default: 2]
 ```
 __Output__:<br>
@@ -151,7 +151,7 @@ The analysis results is summarized in [**out_path/MAGs_info.txt**](https://githu
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 # Dependency installation guide
-Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with with the tool name (**maxbin** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to use with **OPERA-MS-UTILS**. If not, following the installation guide should provides the necessary commands and hints for an easy installation of the dependencies.
+Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with with the tool name (**maxbin2** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to use with **OPERA-MS-UTILS**. If not, following the installation guide should provides the necessary commands and hints for an easy installation of the dependencies.
 
 <br>**Create an OPERA-MS conda environment**
 ```
@@ -161,7 +161,7 @@ conda create -n opera-ms python=3.6
 <br>**MaxBin2 installation using conda**
 ```
 conda install -c bioconda maxbin2
-ln -s /path_to/anaconda3/envs/opera-ms/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin
+ln -s /path_to/anaconda3/envs/opera-ms/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin2
 ```
 Finally the maxbin2 "setting" file should be updated as described [here](https://sourceforge.net/projects/maxbin2/files/).
 
