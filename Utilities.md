@@ -1,7 +1,7 @@
 # Introduction
 **OPERA-MS-UTILS** provides different utilities to:
 * generate a custom database used during OPERA-MS reference based clustering: [**opera-ms-db**](#opera-ms-db)
-* QC reads rfom different technology and compute their abundance profile correlation: [**read-concordance**][#read-concordance]
+* QC reads rfom different technology and compute their abundance profile correlation: [**read-concordance**](#read-concordance)
 * bin OPERA-MS contigs using **mtabat2** or **maxbin2**: [**binning**](#binning)
 * assess the bin quality of the assembly with checkM: [**bin-evaluation**](#bin-evaluation)
 * identify novel species [**novel-species**](#novel-species)
