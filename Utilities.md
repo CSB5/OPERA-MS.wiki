@@ -2,9 +2,9 @@
 **OPERA-MS-UTILS** provides different utilities to:
 * generate a custom database used during OPERA-MS reference based clustering: [**opera-ms-db**](#opera-ms-db)
 * QC reads rfom different technology and compute their abundance profile correlation: [**read-concordance**](#read-concordance)
-* bin OPERA-MS contigs using **mtabat2** or **maxbin2**: [**binning**](#binning)
+* bin OPERA-MS contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/): [**binning**](#binning)
 * assess the bin quality of the assembly with checkM: [**bin-evaluation**](#bin-evaluation)
-* identify novel species [**novel-species**](#novel-species)
+* identify novel species: [**novel-species**](#novel-species)
 
 # Installation
 After cloning the repository, most of the tools required should be functional. To identify which tools are functional/non-functional, and to know for which utility function they are required, you can use the following command:
