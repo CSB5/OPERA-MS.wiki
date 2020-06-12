@@ -71,7 +71,7 @@ __Parameters__
 ```
 
 ## read-concordance
-This QC tools computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [Kraken2](https://github.com/DerrickWood/kraken2).
+This QC tool computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [Kraken2](https://github.com/DerrickWood/kraken2).
 
 __Usage__
 ```
@@ -155,7 +155,7 @@ Analysis results are summarized in [**out_path/MAGs_info.txt**](https://github.c
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 # Dependency installation guide
-Most of the tools's binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with the tool name (**maxbin2** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to allow **OPERA-MS-UTILS** to use it. If not, the following installation guide should provides the necessary commands and hints for an easy installation of the dependencies.
+Most of the tools' binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with the tool name (**maxbin2** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to allow **OPERA-MS-UTILS** to use it. If not, the following installation guide should provide the necessary commands and hints for an easy installation of the dependencies.
 
 <br>**Create an OPERA-MS conda environment**
 ```
