@@ -145,7 +145,7 @@ __Output__:<br>
 Analysis results are summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
 
 # Dependencies
-* python 3
+* python 3.6
   * [pandas](https://pandas.pydata.org/) (tested with version 1.0.3)
   * [scikit-learn](https://scikit-learn.org/stable/) (tested with version 0.22.2)
 * [Mash](https://github.com/marbl/Mash) - (tested with version 2.2)
