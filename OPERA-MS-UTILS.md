@@ -165,14 +165,14 @@ conda create -n opera-ms python=3.6
 <br>**MaxBin2 installation using conda**
 ```
 conda install -c bioconda maxbin2
-ln -s /path_to/anaconda3/envs/opera-ms/opt/MaxBin-x.x.x/ OPERA-MS/tools_opera_ms/maxbin2
+ln -sf $(dirname $(readlink -f `which run_MaxBin.pl`)) tools_opera_ms/maxbin2
 ```
 Finally the **maxbin2 "setting" file** should be updated as described [here](https://sourceforge.net/projects/maxbin2/files/).
 
 <br>**CheckM installation using conda**
 ```
 conda install -c bioconda checkm-genome
-ln -s /path_to/anaconda3/envs/opera-ms/bin/checkm OPERA-MS/tools_opera_ms/
+ln -sf $(readlink -f `which checkm`) tools_opera_ms/
 ```
 Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
