@@ -35,16 +35,16 @@ cd  test_files
 
 # read-concordance analysis
 python ../OPERA-MS-UTILS.py read-concordance \
-                            --config RESULTS/opera-ms-utils.config
+                            --config RESULTS_UTILS/opera-ms-utils.config
 
 # bin-evalutation analysis
 python ../OPERA-MS-UTILS.py bin-evaluation \
-                            --config RESULTS/opera-ms-utils.config \
+                            --config RESULTS_UTILS/opera-ms-utils.config \
                             --binner opera_ms_clusters
 
 # novel-species identification analysis
 python ../OPERA-MS-UTILS.py novel-species \
-                            RESULTS/opera-ms-utils.config \
+                            RESULTS_UTILS/opera-ms-utils.config \
                             --out novel_species \
                             --binner opera_ms_clusters
 ```
