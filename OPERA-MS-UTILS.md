@@ -160,6 +160,7 @@ Most of the tools' binaries are provided, however [MaxBin2](https://sourceforge.
 <br>**Create an OPERA-MS conda environment**
 ```
 conda create -n opera-ms python=3.6
+conda activate opera-ms
 ```
 
 <br>**MaxBin2 installation using conda**
