@@ -1,7 +1,7 @@
 | Column name | Description |
 |:------------| :----------- |
-| **MAGs_ID** | MAGs identifier |
-| **Quality** | MAGs quality status (HIGH, MEDIUM) |
+| **MAG_ID** | MAG identifier |
+| **Quality** | MAG quality status (HIGH, MEDIUM) |
 | **Completeness** | CheckM completeness value | 
 | **Contamination** | CheckM contamination value |
 | **Size** | Sequence size |
@@ -11,9 +11,9 @@
 | **Closest_GTDB_species** | Species name of the closest genome in GTDB |
 | **Closest_GTDB_genome** | Closest genome in GTDB |
 | **Distance_to_closest_GTDB_genome** | Mash distance of the closest GTDB genome |
-| **Closest_MAGs** | Closest MAG in the reference databases |
-| **Distance_to_closest_MAGs** | Mash distance of the closest MAG |
+| **Closest_MAG** | Closest MAG in the reference databases |
+| **Distance_to_closest_MAG** | Mash distance of the closest MAG |
 | **Novel_status** | Novel MAG status (KNOWN, NOVEL) | 
-| **Novel_species_ID** | Novel species cluster ID of novel MAG (NA if KNOWN MAG) |
+| **Novel_species_ID** | Cluster ID of novel MAG (NA if KNOWN MAG) |
 
 
