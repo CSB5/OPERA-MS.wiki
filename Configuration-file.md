@@ -1,4 +1,4 @@
-OPERA-MS can be ran using a configuration file that indicates the path to the input files and the options used for the assembly.
+OPERA-MS can be run using a configuration file that indicates the path to the input files and the options used for the assembly.
 The commands to process the test dataset are:
 ```
 cd test_files
@@ -26,11 +26,11 @@ The configuration file is formatted as follows:
 
 ### Optional parameters 
 
-- **REF_CLUSTERING**  : `default: YES` - Whether reference level clustering should be performed (YES) or skipped (NO)
+- **REF_CLUSTERING**  : `default: YES` - whether reference-based clustering should be performed (YES) or skipped (NO)
 
-- **STRAIN_CLUSTERING** : `default: YES` - Whether strain level clustering should be performed (YES) or skipped (NO)
+- **STRAIN_CLUSTERING** : `default: YES` - whether strain-level clustering should be performed (YES) or skipped (NO)
 
-- **POLISHING** : `default: NO` - Whether short-read polishing (currently using [Pilon](https://github.com/broadinstitute/pilon/wiki)) should be performed  (YES) or skipped (NO). The polished contigs can be found on contigs.polished.fasta
+- **POLISHING** : `default: NO` - whether short-read polishing (currently using [Pilon](https://github.com/broadinstitute/pilon/wiki)) should be performed  (YES) or skipped (NO). The polished contigs can be found in contigs.polished.fasta
 
 - **LONG_READ_MAPPER** : `default: blasr` - software used for long-read mapping i.e. blasr or minimap2
 
@@ -45,4 +45,3 @@ The configuration file is formatted as follows:
 - **CONTIGS_FILE** : path to the contigs file, if the short-reads have been assembled previously
 
 - **NUM_PROCESSOR** : `default : 2` - number of processors to use (note that 2 is the minimum)
-
