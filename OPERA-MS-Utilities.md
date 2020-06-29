@@ -1,10 +1,10 @@
 # Introduction
-**OPERA-MS-UTILS** provides different utilities to customize **OPERA-MS** assembly, QC reads from different technologies and perform essential metagenomic analysis conveniently:
-* [**opera-ms-db**](#opera-ms-db): generate a custom database used during OPERA-MS reference based clustering
-* [**read-concordance**](#read-concordance): compute the abundance profile correlation between long and short-reads
+**OPERA-MS-UTILS** provides different utilities to customize **OPERA-MS** assembly, QC reads from different technologies and perform essential post-assembly metagenomic analysis conveniently:
+* [**opera-ms-db**](#opera-ms-db): generate a custom database used in OPERA-MS's reference-based clustering
+* [**read-concordance**](#read-concordance): compute abundance profile correlation between long and short-read sequencing data
 * [**binning**](#binning): bin OPERA-MS contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/)
-* [**bin-evaluation**](#bin-evaluation): assess the bin quality with [CheckM](https://github.com/Ecogenomics/CheckM)
-* [**novel-species**](#novel-species) identification of **OPERA-MS** MAGs most closely related species and identification of novel species
+* [**bin-evaluation**](#bin-evaluation): assess bin quality with [CheckM](https://github.com/Ecogenomics/CheckM)
+* [**novel-species**](#novel-species) analysis of **OPERA-MS** metagenome-assembled-genomes (MAGs) to identify closely related species and MAGs for novel species
 
 # Installation
 After cloning the repository, most of the tools should be functional. To identify which tools are functional/non-functional, and to know for which utility command they are required, you can use the following command:
@@ -13,7 +13,7 @@ python OPERA-MS-UTILS.py check-dependency
 ```
 For non-functional tools, please refer to the [**dependency installation guide**](#dependency-installation-guide).
 
-To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) tools, it is required to download tool specific database using the following commands:
+To use the [**read-concordance**](#read-concordance) and [**novel-species**](#novel-species) utilities, tool-specific databases need to be downloaded using the following commands:
 ```
 # novel-species analysis database
 python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
@@ -21,14 +21,14 @@ python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 # read-concordance analysis database [kraken2 database]
 python OPERA-MS-UTILS.py utils-db --dbtype read-concordance
 ```
-Notice that, if you already have a [Kraken2](https://github.com/DerrickWood/kraken2) database you can instead create a symbolic link:
+Note that, if you already have a [Kraken2](https://github.com/DerrickWood/kraken2) database you can instead create a symbolic link:
 ```
 ln -s /path_to/kraken2/db/checkm OPERA-MS/utils_db/kraken2
 ```
 
 # Usage
 
-All the **OPERA-MS-UTILS** commands are using the config file [**out_dir/opera-ms-utils.config**](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) which is automatically generated during the **OPERA-MS** assembly.<br> 
+All **OPERA-MS-UTILS** commands use a config file [**out_dir/opera-ms-utils.config**](https://github.com/CSB5/OPERA-MS/wiki/Configuration-file) which is automatically generated during **OPERA-MS** assembly.<br> 
 To test **OPERA-MS-UTILS** on the **OPERA-MS** test file, simply use the following commands: 
 ```
 cd  test_files
@@ -53,7 +53,7 @@ Notice, that we do not provide a test for the [**binning**](#binning) command as
 # OPERA-MS-UTILS commands
 
 ## opera-ms-db
-Creation of custom genome database used during the **OPERA-MS** reference based clustering. The generation process requires a  directory containing all the database genome files, and a file indicating the genome file names (as in the directory) and their taxonomy (only species level is required). As an example, you can find the [taxonomy file](https://ndownloader.figshare.com/files/23085146) used to generate the **OPERA-MS** default database from the [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
+Creation of custom genome database to be used during **OPERA-MS**'s reference-based clustering. The generation process requires a  directory containing all genome files, and a file indicating genome names and their taxonomy (only species level is required). As an example, you can find the [taxonomy file](https://ndownloader.figshare.com/files/23085146) used to generate **OPERA-MS**'s default database from [GTDB representative genomes](https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdb_r89_rep_genomes.tar.gz).
 
 __Usage__
 ```
@@ -65,13 +65,13 @@ python OPERA-MS-UTILS.py opera-ms-db \
 __Parameters__
 ```
 -g, --genomes-dir:    Directory that contains genome files
--x, --taxonomy:       Species name of each genomes
+-x, --taxonomy:       Species-level taxonomy of genomes
 -d, --db-name:        Database name
 -t, --threads:        Number of threads [default: 2]
 ```
 
 ## read-concordance
-This QC tool computes the correlation of the long and short-read genus/species abundance profiles. Abundance profiles are computed using [Kraken2](https://github.com/DerrickWood/kraken2).
+This QC tool computes the correlation of long and short-read taxonomic profiles (genus/species-level). Taxonomic profiles are computed using [Kraken2](https://github.com/DerrickWood/kraken2).
 
 __Usage__
 ```
@@ -84,12 +84,12 @@ __Parameters__
 -t, --thread:                 Number of threads [default: 2]
 ```
 __Output__<br>
-Outputs will be located in **out_dir/read-concordance**:
+Output files can be found in **out_dir/read-concordance**:
 * **correlation_value.txt**: Pearson correlation at species and genus level 
-* **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for both technologies
+* **S_abundance_comparison.txt** species and **G_abundance_comparison.txt** genus level abundance profiles for short and long-read data
 
 ## binning
-Streamline binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/).
+Streamlined binning of OPERA-MS assembled contigs using [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/) or [MaxBin2](https://sourceforge.net/projects/maxbin2/files/).
 
 __Usage__
 ```
@@ -106,7 +106,7 @@ __Output__<br>
 Bins are located in **out_dir/binner{metabat,maxbin2}/all**.
 
 ## bin-evaluation
-Streamline bin evaluation using [CheckM](https://github.com/Ecogenomics/CheckM).
+Streamlined bin evaluation using [CheckM](https://github.com/Ecogenomics/CheckM).
 
 __Usage__
 ```
@@ -116,18 +116,18 @@ __Parameters__
 ```
 -c, --config:              OPERA-MS-UTILS config file
 -b, --binner:              Bins for evaluation [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
--H, --high-qual-mags:      High quality bins completeness and contamination thresholds [default: 90,5]
--M, --medium-qual-mags:    Medium quality bins completeness and contamination thresholds [default: 50,10]
+-H, --high-qual-mags:      Completeness and contamination thresholds for high quality bins [default: 90,5]
+-M, --medium-qual-mags:    Completeness and contamination thresholds for medium quality bins [default: 50,10]
 -t, --thread:              Number of threads [default: 2]
 ```
 __Output__:<br>
-Outputs will be located in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}**:
-* **high_quality** and **medium_quality** directories that include the high and medium quality bins sequences
-* **bin_info.txt** that indicates the bin quality (HIGH, MEDIUM, LOW) and various bin assembly features (e.g. completeness, N50, N90, ...)
+Output files can be found in **out_dir/binner{metabat2, maxbin2, opera_ms_clusters}**:
+* **high_quality** and **medium_quality** directories that include sequences for high and medium quality bins 
+* **bin_info.txt** that indicates bin quality (HIGH, MEDIUM, LOW) and various assembly statistics (e.g. completeness, N50, N90)
 
 ## novel-species
-Identification of **OPERA-MS** MAGs most closely related species and identification of novel species by comparison with representative genomes from [GTDB v89.0](https://gtdb.ecogenomic.org/) and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure follows the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). In summary, each **OPERA-MS** MAG is compared with the reference genomes/MAGs with the [Mash](https://github.com/marbl/Mash) distance. **OPERA-MS** MAGs with a closet genome/MAG with mash distance > 0.05 are considered novel. Finally, novel MAGs are hierarchically clustered (single linkage with Mash distance) to identify species-level clusters at distance 0.05.<br>
-The analysis must be executed after the [**binning**](#binning) and [**bin-evaluation**](#bin-evaluation) commands.
+Identification of closely related species to **OPERA-MS** MAGs and MAGs for novel species by comparison with representative genomes from [GTDB v89.0](https://gtdb.ecogenomic.org/) and representatives MAGs from [Pasolli et al](https://www.sciencedirect.com/science/article/pii/S0092867419300017) and [Almeida et al](https://www.nature.com/articles/s41586-019-0965-1). The procedure followed is the one described in [Chng et al](https://www.nature.com/articles/s41591-020-0894-4). Briefly, each **OPERA-MS** MAG is compared with reference genomes/MAGs using the [Mash](https://github.com/marbl/Mash) distance. **OPERA-MS** MAGs whose closet genome/MAG has mash distance >0.05 are considered as coming from novel species. Finally, novel MAGs are hierarchically clustered (single linkage with Mash distance) to identify species-level clusters at a threshold of 0.05.<br>
+This analysis must be executed after the [**binning**](#binning) and [**bin-evaluation**](#bin-evaluation) commands.
 
 __Usage__
 ```
@@ -138,11 +138,11 @@ __Parameters__
 -o, --out:                  Output directory
 -b, --binner:               Bins used for the analysis [default: metabat2] {metabat2, maxbin2, opera_ms_clusters}
 -q, --mags-qual:            Quality of the MAGs used [default: high] {medium, high}
--c, --cluster-threshold:    Maximum distance at which 2 genomes are considered of the same species [default: 0.05]
+-c, --cluster-threshold:    Maximum distance at which 2 genomes are considered to be from the same species [default: 0.05]
 -t, --threads:              Number of threads [default: 2]
 ```
 __Output__:<br>
-Analysis results are summarized in [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
+Analysis results are summarized in the [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
 
 # Dependencies
 * python 3.6
@@ -155,7 +155,7 @@ Analysis results are summarized in [**out_path/MAGs_info.txt**](https://github.c
 * [CheckM](https://github.com/Ecogenomics/CheckM) - (tested with version 1.1.2)
 
 # Dependency installation guide
-Most of the tools' binaries are provided, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with the tool name (**maxbin2** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to allow **OPERA-MS-UTILS** to use it. If not, the following installation guide should provide the necessary commands and hints for an easy installation of the dependencies.
+Most of the tools have their binaries included, however [MaxBin2](https://sourceforge.net/projects/maxbin2/files/) and [CheckM](https://github.com/Ecogenomics/CheckM) need to be installed manually. If you have already a local installation of the tool, you can create a symbolic link with the tool name (**maxbin2** and/or **checkm**) in the **OPERA-MS/tools_opera_ms** directory to allow **OPERA-MS-UTILS** to use it. If not, the following installation guide should provide the necessary commands and hints for easy installation of these dependencies.
 
 <br>**Create an OPERA-MS conda environment**
 ```
@@ -175,9 +175,9 @@ Finally the **maxbin2 "setting" file** should be updated as described [here](htt
 conda install -c bioconda checkm-genome
 ln -sf $(readlink -f `which checkm`) tools_opera_ms/
 ```
-Lastly, **checkm data setRoot** should be setup as explain [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
+Lastly, **checkm data setRoot** should be setup as explained [here](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm).
 
-<br>**Python libraries installation**
+<br>**Python library installation**
 ```
 pip install pandas==1.0.3
 pip install scikit-learn==0.22.2
