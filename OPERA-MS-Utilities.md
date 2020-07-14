@@ -142,7 +142,7 @@ __Parameters__
 -t, --threads:              Number of threads [default: 2]
 ```
 __Output__:<br>
-Analysis results are summarized in the [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAGs-info-file-description) file.<br><br>
+Analysis results are summarized in the [**out_path/MAGs_info.txt**](https://github.com/CSB5/OPERA-MS/wiki/MAG-info-file-description) file.<br><br>
 
 # Dependencies
 * python 3.6
