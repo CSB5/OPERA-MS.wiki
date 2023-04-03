@@ -21,9 +21,9 @@ python ../OPERA-MS-UTILS.py utils-db --dbtype novel-species
 # read-concordance analysis database [kraken2 database]
 python OPERA-MS-UTILS.py utils-db --dbtype read-concordance
 ```
-Note that, if you already have a [Kraken2](https://github.com/DerrickWood/kraken2) database you can instead create a symbolic link:
+Note that, if you already have a [Kraken2](https://github.com/DerrickWood/kraken2) database (a path containing `{hash,opts,taxo}.k2d` index files) you can instead create a symbolic link:
 ```
-ln -s /path_to/kraken2/db/checkm OPERA-MS/utils_db/kraken2
+ln -s /path_to/kraken2/db/ OPERA-MS/utils_db/kraken_db
 ```
 
 # Usage
