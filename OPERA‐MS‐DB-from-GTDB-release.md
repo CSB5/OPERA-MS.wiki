@@ -40,7 +40,7 @@ find gtdb_genomes_reps_r214 -type f -name '*.fna.gz' | gzip > all_genomes.txt.gz
 TQDM is optional but provides progress bars.
 
 ```
-python {OPERA-MS}/src_utils/make_operams_db_from_gtdb.py gtdb_genomes_reps_r214.tar.gz all_taxonomy_r214.tsv.gz
+python {OPERA-MS}/src_utils/make_operams_db_from_gtdb.py all_genomes.txt.gz all_taxonomy_r214.tsv.gz
 ```
 
 By default the script will only make symlinks of the original files, you can move files instead, using the `--move` argument. Use `--threads {n}` to specify the number of CPUs and `--outdir` to specify a different output directory (default is `operams_db`).
