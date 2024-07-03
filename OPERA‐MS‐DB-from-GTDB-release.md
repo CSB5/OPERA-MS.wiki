@@ -67,6 +67,6 @@ mamba install -c bioconda mash
 Create the input files list and run mash with it. It must be launched within the OPERA-MS root directory. The mash outfile **must** be `genomes.msh`. You can provide more than 4 CPUs by changing the `-p` option.
 
 ```
-find -L OPERA-MS-DB/ -type f -name '*.fna.gz' > OPERA-MS-DB/genomes_list.tx
+find -L OPERA-MS-DB/ -type f -name '*.fna.gz' > OPERA-MS-DB/genomes_list.txt
 mash sketch -o OPERA-MS-DB/genomes.msh -p 4 -l OPERA-MS-DB/genomes_list.txt
 ```
