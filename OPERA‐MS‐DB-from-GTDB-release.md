@@ -47,7 +47,7 @@ By default the script will only make symlinks of the original files, you can mov
 
 **Step 5: Symlink your database to your OPERA-MS directory**
 
-The outdir file **must** be named `OPERA-MS-DB` and be inside your `OPERA-MS` directory. Do **not** symlink the full directory but the folders and files within it (`genomes_X` folders and `genome_length.txt` file).
+The outdir file **must** be named `OPERA-MS-DB` and be inside your `OPERA-MS` directory. Do **not** symlink the full directory but the folders and files within it (`genomes_X` folders and `genomes_length.txt` file).
 
 ```
 cd OPERA-MS
